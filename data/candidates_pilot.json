@@ -1,0 +1,977 @@
+[
+ {
+  "id": "5abce43855429959677d6b18",
+  "row": 1864,
+  "type": "bridge",
+  "question": "Soundcloud rap has been used by which rapper from Lauderhill, Florida?",
+  "answer": "Jahseh Dwayne Onfroy",
+  "target": 6,
+  "gold_idx": [
+   0,
+   6
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a8e1027554299653c1aa15f",
+  "row": 50,
+  "type": "bridge",
+  "question": "Which year and which conference was the 14th season for this conference as part of the NCAA Division that the Colorado Buffaloes played in with a record of 2-6 in conference play?",
+  "answer": "2009 Big 12 Conference",
+  "target": 8,
+  "gold_idx": [
+   2,
+   8
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a899b6455429946c8d6e955",
+  "row": 6048,
+  "type": "bridge",
+  "question": "For what film was an actor in Alligator nominated for an Academy Award?",
+  "answer": "The Godfather Part II",
+  "target": 5,
+  "gold_idx": [
+   0,
+   5
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5ab1ea0a554299340b52542a",
+  "row": 3459,
+  "type": "bridge",
+  "question": "What is the full name of the company co founded by Jay Van Andel?",
+  "answer": "American Way",
+  "target": 7,
+  "gold_idx": [
+   0,
+   7
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5ab54e145542992aa134a2a1",
+  "row": 5799,
+  "type": "bridge",
+  "question": "What three states junction is near the gap that Peter Hackett traveled along during the Scotish-Irish migration along the Wilderness Road?",
+  "answer": "Kentucky, Virginia, and Tennessee",
+  "target": 8,
+  "gold_idx": [
+   4,
+   8
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5abffc0d5542990832d3a1e2",
+  "row": 2786,
+  "type": "bridge",
+  "question": "What instrument of war was only used by the President of the United States who was born in Lamar, Missouri?",
+  "answer": "nuclear weapons",
+  "target": 8,
+  "gold_idx": [
+   9,
+   8
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a7553a95542996c70cfaedf",
+  "row": 1829,
+  "type": "bridge",
+  "question": "What psychosis shares a name with an enemy fought by the protagonists in an animated show by Hasbro?",
+  "answer": "Wendigo",
+  "target": 4,
+  "gold_idx": [
+   1,
+   4
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a8f137355429918e830d180",
+  "row": 4007,
+  "type": "bridge",
+  "question": "Where did King James reign during Samuel Parker's time as a Bishop of Oxford?",
+  "answer": "James II and VII (14 October 1633 – 16 September 1701) was King of England",
+  "target": 5,
+  "gold_idx": [
+   1,
+   5
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a7a32225542990783324eb4",
+  "row": 6329,
+  "type": "bridge",
+  "question": "Future Rhythm is the fourth album from a rap group that is from what city?",
+  "answer": "Oakland",
+  "target": 2,
+  "gold_idx": [
+   7,
+   2
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5ae6c2285542995703ce8b9a",
+  "row": 6572,
+  "type": "bridge",
+  "question": "Sparking the Marian civil war, who helped the recently abdicated queen to escape her imprisonment?",
+  "answer": "the Queen's gaoler",
+  "target": 5,
+  "gold_idx": [
+   9,
+   5
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a81f85d55429926c1cdadca",
+  "row": 2141,
+  "type": "bridge",
+  "question": "The pilot and author of Highest Duty: My Search for What Really Matters was hired by which news station in 2011?",
+  "answer": "CBS News",
+  "target": 5,
+  "gold_idx": [
+   1,
+   5
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a8603f655429960ec39b601",
+  "row": 1614,
+  "type": "bridge",
+  "question": "The composer of the music for the ballet \"The Seasons\"  was the director of what organization from 1905 to 1928?",
+  "answer": "Saint Petersburg Conservatory",
+  "target": 3,
+  "gold_idx": [
+   1,
+   3
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5ab5c984554299488d4d9a21",
+  "row": 6222,
+  "type": "bridge",
+  "question": "How many minutes outside of Carson City is the Moonlite BunnyRanch on Moonlight Road?",
+  "answer": "a few minutes",
+  "target": 7,
+  "gold_idx": [
+   3,
+   7
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a90b1635542990a984936a9",
+  "row": 5000,
+  "type": "bridge",
+  "question": "Who was the secretary to the Winter Queen?",
+  "answer": "Sir Francis Nethersole",
+  "target": 3,
+  "gold_idx": [
+   3,
+   1
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a77c15f5542997042120b1c",
+  "row": 1940,
+  "type": "bridge",
+  "question": "In the British experimental jazz band Polar Bear, who handles digital devices?",
+  "answer": "Leafcutter John",
+  "target": 6,
+  "gold_idx": [
+   6,
+   1
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5ae67fba5542996d980e7b9a",
+  "row": 7141,
+  "type": "bridge",
+  "question": "In which year did the artist who wrote Hyperreal release his debut studio album?",
+  "answer": "2012",
+  "target": 9,
+  "gold_idx": [
+   8,
+   9
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5ae394e05542990afbd1e18d",
+  "row": 1523,
+  "type": "bridge",
+  "question": "\"The Fixer\" is a song from an album produced by who ?",
+  "answer": "Brendan O'Brien",
+  "target": 7,
+  "gold_idx": [
+   4,
+   7
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5ab4304a55429942dd415ec5",
+  "row": 1799,
+  "type": "bridge",
+  "question": "To where did the war criminal who is the fictional defendant in the film After the Truth flee in real life ?",
+  "answer": "South America",
+  "target": 3,
+  "gold_idx": [
+   1,
+   3
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a81c7d15542990a1d231ea9",
+  "row": 1737,
+  "type": "bridge",
+  "question": "Which services did Rock Nominees Ltd and  ISS A/S (Integrated Service Solutions) have in common?",
+  "answer": "cleaning, catering and security",
+  "target": 7,
+  "gold_idx": [
+   7,
+   3
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a8d40585542994ba4e3dc39",
+  "row": 4683,
+  "type": "bridge",
+  "question": "When was the younger brother of Farshid Karimi born ?",
+  "answer": "8 November 1978",
+  "target": 3,
+  "gold_idx": [
+   7,
+   3
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5ac312ee5542995ef918c0ec",
+  "row": 5224,
+  "type": "bridge",
+  "question": "Hatyapuri was a novel by the filmmaker of what nationality?",
+  "answer": "Indian",
+  "target": 1,
+  "gold_idx": [
+   0,
+   1
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a7d72bb5542990b8f50398e",
+  "row": 4253,
+  "type": "bridge",
+  "question": "John E. EchoHawk is a leading member in a social movement that wants to reverse what ?",
+  "answer": "the paternalistic policies enacted upon Native American tribes",
+  "target": 2,
+  "gold_idx": [
+   8,
+   2
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5adc99ba5542994ed6169ba9",
+  "row": 3423,
+  "type": "bridge",
+  "question": "What genre was the film that Chun Woo-hee acted in 2016?",
+  "answer": "horror film",
+  "target": 4,
+  "gold_idx": [
+   9,
+   4
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a77cb5e55429967ab1052a7",
+  "row": 326,
+  "type": "bridge",
+  "question": "The voice of Homer Simpson also voices what alien character in the television series \"The Simpsons\"?",
+  "answer": "Kodos",
+  "target": 7,
+  "gold_idx": [
+   7,
+   5
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a84f5865542991dd0999e30",
+  "row": 3009,
+  "type": "bridge",
+  "question": "What Irish county are the band that had a concert tour called the In Blue Tour?",
+  "answer": "County Louth",
+  "target": 6,
+  "gold_idx": [
+   2,
+   6
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a8f05b1554299458435d517",
+  "row": 459,
+  "type": "bridge",
+  "question": "William Pery served as Captain of the Yeomen of the Guard under the lord who served in what position from 1865 to 1868?",
+  "answer": "Viscount Cranborne",
+  "target": 4,
+  "gold_idx": [
+   9,
+   4
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5abcf9d155429959677d6b90",
+  "row": 1500,
+  "type": "bridge",
+  "question": "The director of a film about Wong Fei-hung also made what film? ",
+  "answer": "\"The 36th Chamber of Shaolin\"",
+  "target": 3,
+  "gold_idx": [
+   3,
+   0
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5ae5fd395542996de7b71ab3",
+  "row": 3830,
+  "type": "bridge",
+  "question": "What is the size of the archaeological site which is in the hamlet of the Guilderland in Albany County, New York?",
+  "answer": "2 acre",
+  "target": 4,
+  "gold_idx": [
+   4,
+   3
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a8db788554299653c1aa145",
+  "row": 5019,
+  "type": "bridge",
+  "question": "Which male singer performed together with a female American singer, who was born in 1954 and whose third studio album was named Through His Eyes, have a hit duet with in 1985?",
+  "answer": "Phil Collins",
+  "target": 3,
+  "gold_idx": [
+   4,
+   3
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a84b4005542991dd0999d99",
+  "row": 886,
+  "type": "bridge",
+  "question": "When did the Disney sitcom in which Genevieve Knight \"G\" Hannelius starred as Avery Jennings end?",
+  "answer": "October 16, 2015",
+  "target": 5,
+  "gold_idx": [
+   1,
+   5
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a81e04455429903bc27b9f9",
+  "row": 1879,
+  "type": "bridge",
+  "question": "What was the creator of the Moshulu Parkway known as?",
+  "answer": "\"master builder\" of mid-20th century New York City",
+  "target": 6,
+  "gold_idx": [
+   4,
+   6
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a86481b5542996432c571b5",
+  "row": 5602,
+  "type": "bridge",
+  "question": "When was the publisher of Traveller Supplement 4: Citizens of the Imperium in business?",
+  "answer": "from 1973 to 1996",
+  "target": 8,
+  "gold_idx": [
+   1,
+   8
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5ac4d314554299076e296e02",
+  "row": 5401,
+  "type": "bridge",
+  "question": "William Novac co-wrote the memoir of what American retired professional basketball player who is current president of basketball operations for the Los Angeles Lakers?",
+  "answer": "Earvin \"Magic\" Johnson Jr.",
+  "target": 5,
+  "gold_idx": [
+   4,
+   5
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a83d42d5542992ef85e2375",
+  "row": 2828,
+  "type": "bridge",
+  "question": "In which county was the English rock band formed that released the box set of four studio albums \"Genesis 1983–1998\"?",
+  "answer": "Surrey",
+  "target": 9,
+  "gold_idx": [
+   4,
+   9
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5abb76fa5542992ccd8e7f48",
+  "row": 1210,
+  "type": "bridge",
+  "question": "Who was the leading female star in \"The Others\" which marked the final film appearance of Renée Asherson in 2001?",
+  "answer": "Nicole Kidman",
+  "target": 6,
+  "gold_idx": [
+   2,
+   6
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5ab97cd0554299753720f81a",
+  "row": 7385,
+  "type": "bridge",
+  "question": "Elizabeth Austin wrote for a fitness magazine founded by who?",
+  "answer": "Christine MacIntyre",
+  "target": 1,
+  "gold_idx": [
+   0,
+   1
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a86eee85542994775f60787",
+  "row": 4298,
+  "type": "bridge",
+  "question": " During what years did the railroad that had a station stop in Ringling, Montana operate?",
+  "answer": "from 1847 until 1980",
+  "target": 6,
+  "gold_idx": [
+   7,
+   6
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a7f35015542992e7d278c8a",
+  "row": 4358,
+  "type": "bridge",
+  "question": "In what year was the college that Cal Hovde served as dean for founded?",
+  "answer": "1754",
+  "target": 0,
+  "gold_idx": [
+   6,
+   0
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5ae8164d5542994a481bbeb6",
+  "row": 2042,
+  "type": "bridge",
+  "question": "Emily Beecham is best known for her role in a televsion series whose second season premiered on what date?",
+  "answer": "March 19, 2017",
+  "target": 5,
+  "gold_idx": [
+   6,
+   5
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5a81e89d5542995ce29dcc72",
+  "row": 2489,
+  "type": "bridge",
+  "question": "Kalle Mäkinen is nicknamed after a Spanish football that captains what two teams?",
+  "answer": "Real Madrid and the Spain national team",
+  "target": 5,
+  "gold_idx": [
+   2,
+   5
+  ],
+  "comp_kind": null
+ },
+ {
+  "id": "5adfb4b8554299603e418381",
+  "row": 6965,
+  "type": "comparison",
+  "question": "What do Káťa Kabanovát and Der ferne Klang have in common?",
+  "answer": "an opera",
+  "target": null,
+  "gold_idx": [
+   6,
+   3
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5abe94fd55429965af743f37",
+  "row": 2868,
+  "type": "comparison",
+  "question": "Were both Sinclair Research and the Wave Mate Bullet founded in the 1970s?",
+  "answer": "yes",
+  "target": null,
+  "gold_idx": [
+   3,
+   1
+  ],
+  "comp_kind": "yesno"
+ },
+ {
+  "id": "5ac560235542993e66e82396",
+  "row": 1505,
+  "type": "comparison",
+  "question": "Sarah Price and Rob Schneider are both what profession? ",
+  "answer": "director",
+  "target": null,
+  "gold_idx": [
+   4,
+   1
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5a80b0565542996402f6a5f0",
+  "row": 908,
+  "type": "comparison",
+  "question": "Which band was formed first, Lit or Adorable?",
+  "answer": "Adorable",
+  "target": null,
+  "gold_idx": [
+   8,
+   1
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5abb189e5542996cc5e49fa4",
+  "row": 1729,
+  "type": "comparison",
+  "question": "In between Remember the Titans and My Favorite Martian which film film grossed $36.8 million domestically?",
+  "answer": "My Favorite Martian",
+  "target": null,
+  "gold_idx": [
+   0,
+   4
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5a85fc995542996432c5715f",
+  "row": 4824,
+  "type": "comparison",
+  "question": "Who won more academy awards,  Joseph L. Mankiewicz or Tony Kaye?",
+  "answer": "Joseph Leo Mankiewicz",
+  "target": null,
+  "gold_idx": [
+   8,
+   3
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5abff00c5542994516f45537",
+  "row": 5940,
+  "type": "comparison",
+  "question": "What film genre links Baghdad ER and Olympia?",
+  "answer": "documentary",
+  "target": null,
+  "gold_idx": [
+   1,
+   3
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5ae0ac1c5542993d6555ec07",
+  "row": 7370,
+  "type": "comparison",
+  "question": "Between Gareth Evans and Pierre Chenal, who's had a more diver career?",
+  "answer": "Gareth Huw Evans",
+  "target": null,
+  "gold_idx": [
+   2,
+   0
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5ae0536755429924de1b70a6",
+  "row": 4536,
+  "type": "comparison",
+  "question": "Are both genera Silphium and Heliotropium, genera of flowering plants ?",
+  "answer": "yes",
+  "target": null,
+  "gold_idx": [
+   3,
+   8
+  ],
+  "comp_kind": "yesno"
+ },
+ {
+  "id": "5a863ff0554299211dda2ac6",
+  "row": 3424,
+  "type": "comparison",
+  "question": "Are both Bird Talk and Decibel monthly magazines about birds?",
+  "answer": "no",
+  "target": null,
+  "gold_idx": [
+   9,
+   2
+  ],
+  "comp_kind": "yesno"
+ },
+ {
+  "id": "5ab67d2055429954757d3304",
+  "row": 3324,
+  "type": "comparison",
+  "question": "Which is a type of gun dog, the Labrador Retriever or the Tibetan Terrier?",
+  "answer": "Labrador Retriever",
+  "target": null,
+  "gold_idx": [
+   3,
+   0
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5a7299e75542991f9a20c524",
+  "row": 1750,
+  "type": "comparison",
+  "question": "What movie was released at a later date, My Dog Tulip or Monsters vs. Aliens?",
+  "answer": "Monsters vs. Aliens",
+  "target": null,
+  "gold_idx": [
+   3,
+   1
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5a72688c5542997f827839b2",
+  "row": 6254,
+  "type": "comparison",
+  "question": "The Atik Valide Mosque and Valens Aqueduct are found in what country?",
+  "answer": "Turkey",
+  "target": null,
+  "gold_idx": [
+   8,
+   7
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5add2b865542992c1e3a2550",
+  "row": 5581,
+  "type": "comparison",
+  "question": "Which Persian historical figure was an astronomer, Al-Karaji or Ahmad Nahavandi? ",
+  "answer": "Ahmad",
+  "target": null,
+  "gold_idx": [
+   1,
+   7
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5a8ec7cc5542995a26add518",
+  "row": 754,
+  "type": "comparison",
+  "question": "Which was published more frequently, Popular Science or Girlfriends?",
+  "answer": "Girlfriends",
+  "target": null,
+  "gold_idx": [
+   6,
+   5
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5ab3306a55429969a97a80fd",
+  "row": 434,
+  "type": "comparison",
+  "question": "The movies The Boatniks and The Great Locomotive Chase were both made by which production company?",
+  "answer": "Walt Disney Productions",
+  "target": null,
+  "gold_idx": [
+   5,
+   7
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5abe731255429965af743f0e",
+  "row": 1005,
+  "type": "comparison",
+  "question": "What profession does Matt Thiessen and George Thorogood have in common?",
+  "answer": "musician",
+  "target": null,
+  "gold_idx": [
+   4,
+   5
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5a8e8f6f5542995085b37451",
+  "row": 3020,
+  "type": "comparison",
+  "question": "Which has a higher population, Qinzhou or Jingjiang? ",
+  "answer": "Jingjiang",
+  "target": null,
+  "gold_idx": [
+   4,
+   6
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5a7c572655429935c91b5166",
+  "row": 3969,
+  "type": "comparison",
+  "question": "Who lived longer, Tony Richardson or Giorgio Ferroni?",
+  "answer": "Giorgio Ferroni",
+  "target": null,
+  "gold_idx": [
+   9,
+   3
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5aba67c255429955dce3ee10",
+  "row": 3722,
+  "type": "comparison",
+  "question": "Both The Badgeman and +44 were bands concieved in which country?",
+  "answer": "United Kingdom",
+  "target": null,
+  "gold_idx": [
+   4,
+   7
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5ac4f9db55429924173fb532",
+  "row": 4612,
+  "type": "comparison",
+  "question": "Tritonia and Phyteuma are both names for a what of plants?",
+  "answer": "genus",
+  "target": null,
+  "gold_idx": [
+   9,
+   5
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5ab5b6c1554299637185c5e5",
+  "row": 337,
+  "type": "comparison",
+  "question": "Did Franki Valli sing with Hellogoodbye or The Four Seasons?",
+  "answer": "The Four Seasons",
+  "target": null,
+  "gold_idx": [
+   7,
+   3
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5a7f677455429969796c1a37",
+  "row": 6627,
+  "type": "comparison",
+  "question": "Were Stanley Kubrick and Elio Petri from different countries?",
+  "answer": "yes",
+  "target": null,
+  "gold_idx": [
+   0,
+   8
+  ],
+  "comp_kind": "yesno"
+ },
+ {
+  "id": "5a7bd25a554299294a54ab13",
+  "row": 2472,
+  "type": "comparison",
+  "question": "Which director lived longer, Lowell Sherman or Jonathan Kaplan?",
+  "answer": "Jonathan Kaplan",
+  "target": null,
+  "gold_idx": [
+   1,
+   9
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5a8bd2965542997f31a41dd1",
+  "row": 3754,
+  "type": "comparison",
+  "question": "Were both magazines Diva and Cleo founded in the same country?",
+  "answer": "no",
+  "target": null,
+  "gold_idx": [
+   4,
+   0
+  ],
+  "comp_kind": "yesno"
+ },
+ {
+  "id": "5ab674b7554299110f219a0c",
+  "row": 2225,
+  "type": "comparison",
+  "question": "What American filmmaker was the co-founder of Troma Entertainment film studio, Stanley Lloyd Kaufman, Jr. or Jay T. Wright?",
+  "answer": "Stanley Lloyd Kaufman, Jr.",
+  "target": null,
+  "gold_idx": [
+   9,
+   0
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5ab4028555429976abd1bd2b",
+  "row": 5589,
+  "type": "comparison",
+  "question": "Which city has a higher population, Shanghai or Hengyang?",
+  "answer": "Shanghai",
+  "target": null,
+  "gold_idx": [
+   6,
+   9
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5abb14d85542996cc5e49f92",
+  "row": 6034,
+  "type": "comparison",
+  "question": "Are Alexander Kluge and Sidney Salkow of the same nationality?",
+  "answer": "no",
+  "target": null,
+  "gold_idx": [
+   2,
+   7
+  ],
+  "comp_kind": "yesno"
+ },
+ {
+  "id": "5abd0eae5542996e802b46d4",
+  "row": 5638,
+  "type": "comparison",
+  "question": "Are Muzzle and Screaming Trees both alternative rock bands?",
+  "answer": "no",
+  "target": null,
+  "gold_idx": [
+   0,
+   7
+  ],
+  "comp_kind": "yesno"
+ },
+ {
+  "id": "5ab392ec55429969a97a817d",
+  "row": 2717,
+  "type": "comparison",
+  "question": "Which movie came out first Baseball or Tunisian Victory ?",
+  "answer": "Tunisian Victory",
+  "target": null,
+  "gold_idx": [
+   7,
+   5
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5ae33fa95542990afbd1e0f2",
+  "row": 1606,
+  "type": "comparison",
+  "question": "Did Minersville School District v. Gobitis and Gravel v. United States occur in the same decade?",
+  "answer": "no",
+  "target": null,
+  "gold_idx": [
+   9,
+   1
+  ],
+  "comp_kind": "yesno"
+ },
+ {
+  "id": "5ab8494d55429916710eb016",
+  "row": 7144,
+  "type": "comparison",
+  "question": "Which was founded first, University of California, Santa Barbara or Hamdard University?",
+  "answer": "University of California, Santa Barbara",
+  "target": null,
+  "gold_idx": [
+   5,
+   3
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5add67555542992ae4cec54e",
+  "row": 343,
+  "type": "comparison",
+  "question": "Which of these battles occurred earlier--the Battle of Peleliu or the Battle of Belleau Wood?",
+  "answer": "The Battle of Belleau Wood",
+  "target": null,
+  "gold_idx": [
+   0,
+   7
+  ],
+  "comp_kind": "choose"
+ },
+ {
+  "id": "5a7f275d55429934daa2fd01",
+  "row": 3048,
+  "type": "comparison",
+  "question": "Are both Jonathan Marray and Wayne Black British?",
+  "answer": "no",
+  "target": null,
+  "gold_idx": [
+   0,
+   2
+  ],
+  "comp_kind": "yesno"
+ },
+ {
+  "id": "5a7b215f55429931da12c9e3",
+  "row": 2530,
+  "type": "comparison",
+  "question": "Who was born first Cid Corman or Elswyth Thane?",
+  "answer": "Helen Elswyth Thane Ricker Beebe",
+  "target": null,
+  "gold_idx": [
+   3,
+   7
+  ],
+  "comp_kind": "choose"
+ }
+]

@@ -1,0 +1,99 @@
+/* Arimo (Apache 2.0) as static TrueType files in poster/fonts, so the PDF embeds real fonts, not Type 3 */
+@font-face { font-family: "Arimo"; font-weight: 400; font-style: normal; src: url("fonts/Arimo-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Arimo"; font-weight: 400; font-style: italic; src: url("fonts/Arimo-Italic.ttf") format("truetype"); }
+@font-face { font-family: "Arimo"; font-weight: 600; font-style: normal; src: url("fonts/Arimo-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Arimo"; font-weight: 700; font-style: normal; src: url("fonts/Arimo-Bold.ttf") format("truetype"); }
+/* 36 x 24 in landscape (the course template's size); 1 CSS px = 1/96 in */
+@page { size: 36in 24in; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-variant-numeric: lining-nums tabular-nums; }
+.poster { width: 3456px; height: 2304px; display: flex; flex-direction: column; overflow: hidden; }
+main { flex: 1; min-height: 0; display: grid; }
+.col { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+p, li, td, th { font-size: 27px; line-height: 1.33; }
+.bd { display: flex; flex-direction: column; gap: 12px; }
+ol { padding-left: 34px; display: flex; flex-direction: column; gap: 8px; }
+figure { display: flex; flex-direction: column; gap: 10px; }
+figure svg { display: block; width: 100%; height: auto; }
+p.cap, p.cap b { font-size: 24px; line-height: 1.3; }
+ol.refs li { font-size: 22px; line-height: 1.25; }
+ol.refs { gap: 3px; }
+
+table.tbl { border-collapse: collapse; width: 100%; }
+table.tbl th, table.tbl td { font-size: 24px; padding: 5px 10px; text-align: right; }
+table.tbl th:first-child, table.tbl td:first-child { text-align: left; white-space: nowrap; }
+table.tbl thead tr:first-child th { border-top: 2.5px solid #000; text-align: center; font-weight: 600; }
+table.tbl thead tr:first-child th[colspan] { border-bottom: 1.5px solid #888; }
+table.tbl thead tr:last-child th { border-bottom: 1.5px solid #000; font-weight: 600; }
+table.tbl tbody tr:last-child td { border-bottom: 2.5px solid #000; }
+
+.ex { display: flex; flex-direction: column; gap: 10px; }
+.ex p.q { font-size: 25px; }
+table.extbl { border-collapse: collapse; width: 100%; }
+table.extbl th, table.extbl td { font-size: 22.5px; line-height: 1.28; padding: 6px 10px; vertical-align: top; text-align: left; border: 1.5px solid #999; }
+table.extbl th { width: 64px; font-weight: 700; white-space: nowrap; }
+table.extbl u { text-decoration-thickness: 3px; text-underline-offset: 4px; font-weight: 700; }
+table.replies th { background: #eee; }
+/* Style A: the course template's look. Maroon title band, boxed sections with bar headings. */
+.a { font-family: "Arimo", Arial, "Liberation Sans", sans-serif; color: #111; background: #e6e6e6; }
+.a header { background: #800000; color: #fff; padding: 20px 48px 18px; text-align: center; display: grid; grid-template-columns: 400px 1fr 400px; align-items: center; }
+.a header img { width: 400px; height: auto; display: block; }
+.a h1 { font-size: 88px; font-weight: 700; line-height: 1.05; display: inline; }
+.a p.sub { display: inline; font-size: 50px; line-height: 1.05; margin-left: 14px; }
+.a p.sub::before { content: " "; }
+.a p.authors { font-size: 38px; font-weight: 600; display: inline; line-height: 1.6; }
+.a p.affil { font-size: 30px; display: inline; margin-left: 26px; color: #f1dada; }
+.a main { grid-template-columns: repeat(4, 1fr); gap: 30px; padding: 30px 36px 34px; }
+.a .col { gap: 20px; }
+.a p, .a li { font-size: 25.5px; }
+.a ol.refs li { font-size: 21px; }
+.a .box { background: #fff; border: 2px solid #800000; }
+.a .box h2 { background: #800000; color: #fff; font-size: 34px; font-weight: 700; text-align: center; padding: 7px 10px; }
+.a .box .bd { padding: 16px 20px 18px; gap: 14px; }
+.a figure + figure { margin-top: 10px; }
+.a table.tbl td:first-child { white-space: normal; }
+.a table.tbl th, .a table.tbl td { padding: 5px 7px; }
+.a table.tbl th, .a table.tbl td { font-size: 23px; }
+
+/* figure titles that state the finding */
+.a figure h3 { font-size: 28px; font-weight: 700; color: #800000; line-height: 1.2; }
+.a ul { padding-left: 30px; display: flex; flex-direction: column; gap: 10px; }
+
+/* colour keys shared by the text, the example and the prompts */
+.k { font-weight: 700; padding: 0 7px; border-radius: 3px; }
+.k.c1, th.c1, mark.c1 { background: #cfe8cf; color: #14501a; }
+.k.c2, th.c2, mark.c2 { background: #ffe39a; color: #6b4a00; }
+.k.c3, th.c3, mark.c3 { background: #f6c4c0; color: #7a1010; }
+.k.p0, th.p0 { background: #cfcfcf; color: #111; }
+.k.p1, th.p1 { background: #4f9fc0; color: #fff; }
+.k.p2, th.p2 { background: #800000; color: #fff; }
+mark { padding: 0 5px; border-radius: 3px; font-weight: 700; }
+mark.hop { background: #d5e6f3; color: #123a55; }
+mark.dis { background: #e3e3e3; color: #111; }
+.ex .gold { font-weight: 700; color: #14501a; white-space: nowrap; margin-left: 8px; }
+table.extbl th.all { background: #eee; }
+table.extbl th small { display: block; font-weight: 400; font-size: 17px; line-height: 1.1; white-space: nowrap; }
+table.extbl th { width: 112px; }
+table.extbl s { color: #777; }
+table.replies th:first-child { width: 64px; }
+table.replies th.p1 { background: #4f9fc0; color: #fff; }
+table.replies th.p2 { background: #800000; color: #fff; }
+table.replies th.c2 { background: #ffe39a; }
+table.replies th.c3 { background: #f6c4c0; }
+table.replies td.bad { background: #fdeceb; }
+table.replies td.good { background: #eaf5ea; }
+
+.prompts { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.prompts .pr { display: grid; grid-template-columns: 64px 1fr; border: 2px solid; }
+.prompts .pr span { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 26px; }
+.prompts .pr p { font-size: 23.5px; line-height: 1.28; padding: 7px 12px; }
+.prompts .p0 { border-color: #b5b5b5; } .prompts .p0 span { background: #cfcfcf; color: #111; }
+.prompts .p1 { border-color: #4f9fc0; } .prompts .p1 span { background: #4f9fc0; color: #fff; }
+.prompts .p2 { border-color: #800000; } .prompts .p2 span { background: #800000; color: #fff; }
+
+/* first column: the entry point, set a little larger */
+.a .col:first-child p, .a .col:first-child li { font-size: 29px; }
+.a .col:first-child .prompts .pr p { font-size: 26px; }
+.a .col:first-child .prompts .pr span { font-size: 30px; }
+.a .col:first-child p.cap { font-size: 25px; }

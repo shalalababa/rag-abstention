@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv*/
+data/raw/
+data/runs/
+data/lora/
+data/probes/*.npz
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.out
+report/figs/

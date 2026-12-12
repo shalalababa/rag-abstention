@@ -1,0 +1,22 @@
+288 training items, 576 examples
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:02<10:20,  2.00s/it]Loading weights:   1%|          | 2/311 [00:03<08:05,  1.57s/it]Loading weights:   4%|▍         | 12/311 [00:03<00:53,  5.56it/s]Loading weights:   5%|▌         | 16/311 [00:03<00:38,  7.63it/s]Loading weights:   7%|▋         | 23/311 [00:03<00:22, 12.65it/s]Loading weights:   9%|▉         | 28/311 [00:03<00:17, 15.82it/s]Loading weights:  12%|█▏        | 36/311 [00:03<00:12, 22.47it/s]Loading weights:  13%|█▎        | 41/311 [00:04<00:10, 26.01it/s]Loading weights:  15%|█▍        | 46/311 [00:04<00:09, 26.93it/s]Loading weights:  18%|█▊        | 55/311 [00:04<00:07, 35.27it/s]Loading weights:  21%|██        | 64/311 [00:04<00:05, 43.49it/s]Loading weights:  23%|██▎       | 70/311 [00:04<00:05, 46.54it/s]Loading weights:  25%|██▍       | 77/311 [00:04<00:05, 46.64it/s]Loading weights:  28%|██▊       | 86/311 [00:04<00:04, 53.46it/s]Loading weights:  32%|███▏      | 101/311 [00:05<00:02, 73.75it/s]Loading weights:  36%|███▋      | 113/311 [00:05<00:02, 74.03it/s]Loading weights:  43%|████▎     | 135/311 [00:05<00:01, 106.22it/s]Loading weights:  50%|█████     | 156/311 [00:05<00:01, 126.66it/s]Loading weights:  58%|█████▊    | 179/311 [00:05<00:00, 148.20it/s]Loading weights:  64%|██████▎   | 198/311 [00:05<00:00, 158.62it/s]Loading weights:  72%|███████▏  | 223/311 [00:05<00:00, 181.42it/s]Loading weights:  78%|███████▊  | 243/311 [00:05<00:00, 184.79it/s]Loading weights:  84%|████████▍ | 262/311 [00:05<00:00, 183.68it/s]Loading weights:  90%|█████████ | 281/311 [00:06<00:00, 174.55it/s]Loading weights:  96%|█████████▌| 299/311 [00:06<00:00, 171.05it/s]Loading weights: 100%|██████████| 311/311 [00:06<00:00, 49.95it/s] 
+/home/rickybao/projects/cmsc35200/DLS-2026/project/.venv-gpu/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+trainable params: 17,432,576 || all params: 1,738,007,552 || trainable%: 1.0030
+ep 0 step 10/144 loss 2.9200 90s
+ep 0 step 20/144 loss 1.1529 186s
+ep 0 step 30/144 loss 0.3213 281s
+ep 0 step 40/144 loss 0.3064 374s
+ep 0 step 50/144 loss 0.7688 466s
+ep 0 step 60/144 loss 0.1043 556s
+ep 0 step 70/144 loss 0.2662 653s
+ep 1 step 80/144 loss 0.1321 746s
+ep 1 step 90/144 loss 0.0731 841s
+ep 1 step 100/144 loss 0.0804 932s
+ep 1 step 110/144 loss 0.0933 1030s
+ep 1 step 120/144 loss 0.1011 1123s
+ep 1 step 130/144 loss 0.1473 1214s
+ep 1 step 140/144 loss 0.0711 1307s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+saved data/lora/all

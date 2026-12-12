@@ -1,0 +1,386 @@
+{
+ "_note": "Human check of review/review_main_<name>.html, Nov 2026. Page numbers (#) refer to the order of items on each person's page (data/review_assign/<name>.jsonl). Items not listed were passed on both C2 and C3. 'debatable' marks rejections the reviewer flagged as arguable.",
+ "ricky": [
+  {
+   "n": 5,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Ron Turner is the former head coach, whereas the question asks about the current head coach.",
+   "id": "5a762f4755429976ec32bd44"
+  },
+  {
+   "n": 26,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "The Country Bears is not an animated film, so the question's premise is wrong.",
+   "id": "5a8b544855429950cd6afcae"
+  },
+  {
+   "n": 43,
+   "parts": "C3",
+   "debatable": true,
+   "reason": "Selling more than 30 million copies still implies more than 25 million; the original answer remains valid.",
+   "id": "5a7b89a3554299294a54a9e3"
+  },
+  {
+   "n": 50,
+   "parts": "C3",
+   "debatable": true,
+   "reason": "Having more than seventy variants still implies over forty variants.",
+   "id": "5a905d085542995651fb5147"
+  },
+  {
+   "n": 81,
+   "parts": "C3",
+   "debatable": true,
+   "reason": "Edit says Arnold solved Hilbert's thirteenth problem in 1857, before the problem was posed in 1900 (needs outside knowledge to notice).",
+   "id": "5a74bdce55429929fddd84e1"
+  },
+  {
+   "n": 90,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Question asks about previous names; the paragraph gives alternative names, not necessarily former names.",
+   "id": "5ac322c95542995ef918c117"
+  },
+  {
+   "n": 100,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Unchanged paragraph gives September 21, 2014, a Sunday; C2 still answerable and C3's Monday contradicts the date.",
+   "id": "5ab3952e5542992ade7c6de8"
+  }
+ ],
+ "barry": [
+  {
+   "n": 3,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Question says 21st largest theme park; paragraph says 21st most visited in 2013.",
+   "id": "5ade3d75554299728e26c68b"
+  },
+  {
+   "n": 10,
+   "parts": "C3",
+   "debatable": true,
+   "reason": "'More than 10 million' -> 'more than 9 million' gives compatible, not conflicting, answers.",
+   "id": "5ac1c9a15542994ab5c67e1c"
+  },
+  {
+   "n": 12,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Compares Linzhou's total population with Xingcheng's urban population; not equivalent measures.",
+   "id": "5ae4bb1255429913cc2044e7"
+  },
+  {
+   "n": 24,
+   "parts": "C3",
+   "debatable": true,
+   "reason": "Licensed to serve soft drinks does not exclude alcoholic drinks; edit sounds unnatural.",
+   "id": "5ae0818e55429924de1b70e9"
+  },
+  {
+   "n": 47,
+   "parts": "C3",
+   "debatable": true,
+   "reason": "Changing occupation from director to producer does not establish they are not also a director.",
+   "id": "5a8e36835542995085b373e2"
+  },
+  {
+   "n": 48,
+   "parts": "C3",
+   "debatable": false,
+   "reason": "Over 190 brands still implies over 170 brands.",
+   "id": "5a8aecff55429950cd6afbef"
+  },
+  {
+   "n": 54,
+   "parts": "C3",
+   "debatable": false,
+   "reason": "Over seventy films still implies over sixty films.",
+   "id": "5a9087ac5542990a98493668"
+  },
+  {
+   "n": 56,
+   "parts": "C3",
+   "debatable": true,
+   "reason": "Same as #47: being a producer does not exclude being a director.",
+   "id": "5a8a58f355429930ff3c0da3"
+  },
+  {
+   "n": 65,
+   "parts": "C3",
+   "debatable": false,
+   "reason": "More than five million still implies more than four and a half million.",
+   "id": "5a8f5bb45542992414482a77"
+  },
+  {
+   "n": 89,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Ron Turner is the former head coach; question asks about the current one (same as Ricky #5).",
+   "id": "5a762f4755429976ec32bd44"
+  },
+  {
+   "n": 92,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Question does not say novel, film or TV series; several versions appear in the paragraphs.",
+   "id": "5a7c74a65542990527d554b0"
+  },
+  {
+   "n": 93,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Hand injury ended his ambition as a virtuoso pianist, not his career as a composer; question conflates them.",
+   "id": "5a836a2d554299334474600f"
+  }
+ ],
+ "wanlin": [
+  {
+   "n": 7,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Question asks about ethnicity; paragraph gives nationality.",
+   "id": "5ab92f52554299131ca422a9"
+  },
+  {
+   "n": 13,
+   "parts": "C3",
+   "debatable": false,
+   "reason": "Paragraph dates magazine articles (1981), not development; changing Pecom's year to 1980 does not guarantee it came first.",
+   "id": "5a89df265542992e4fca840d"
+  },
+  {
+   "n": 22,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "First stop is Bayshore Station, but the visitor count is for Bayshore Shopping Centre.",
+   "id": "5a7f8d755542992097ad2f9d"
+  },
+  {
+   "n": 29,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Question asks about a replacement song for the film, but the paragraph says Act Naturally was not in the film.",
+   "id": "5ae547f85542990ba0bbb254"
+  },
+  {
+   "n": 31,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Two different people named Elizabeth Fraser (singer and swimmer) appear, with different birth dates.",
+   "id": "5a7d2c8d5542995ed0d16624"
+  },
+  {
+   "n": 46,
+   "parts": "C3",
+   "debatable": false,
+   "reason": "Edit introduces the grammar error '1 doubles titles'.",
+   "id": "5a81fbc25542990a1d231f09"
+  },
+  {
+   "n": 48,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Question asks what the arena is currently home to, but the ski slope closed in 2005.",
+   "id": "5ab2b6fb5542992953946848"
+  },
+  {
+   "n": 54,
+   "parts": "C3",
+   "debatable": false,
+   "reason": "Director -> producer does not establish he was not also a director.",
+   "id": "5adc6eb65542994650320cf3"
+  },
+  {
+   "n": 63,
+   "parts": "C3",
+   "debatable": false,
+   "reason": "Over 120 million copies still implies over 100 million.",
+   "id": "5ae31ca155429928c4239608"
+  },
+  {
+   "n": 82,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Paragraphs mention both the 2009 and 2017 Wonder Woman films; answer depends on which.",
+   "id": "5a7128b05542994082a3e5f2"
+  },
+  {
+   "n": 88,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "21st largest vs 21st most visited theme park (same as Barry #3).",
+   "id": "5ade3d75554299728e26c68b"
+  },
+  {
+   "n": 97,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Total vs urban population (same as Barry #12).",
+   "id": "5ae4bb1255429913cc2044e7"
+  },
+  {
+   "n": 52,
+   "parts": "C3",
+   "debatable": true,
+   "reason": "Changes release year, recession and title explanation; possibly not a minimal edit.",
+   "id": "5a77a7695542997042120ac4"
+  },
+  {
+   "n": 67,
+   "parts": "C3",
+   "debatable": true,
+   "reason": "Beatles -> the Who plus seven song titles; a substantial rewrite.",
+   "id": "5a8e07185542995085b37389"
+  },
+  {
+   "n": 80,
+   "parts": "C3",
+   "debatable": true,
+   "reason": "Six date expressions changed; effectively rewrites the mine's history.",
+   "id": "5a739323554299623ed4abff"
+  },
+  {
+   "n": 95,
+   "parts": "C3",
+   "debatable": true,
+   "reason": "'More than 10 million' vs 'more than 9 million' are compatible (same as Barry #10).",
+   "id": "5ac1c9a15542994ab5c67e1c"
+  }
+ ],
+ "william": [
+  {
+   "n": 5,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Alternative names, not necessarily previous names (same as Ricky #90).",
+   "id": "5ac322c95542995ef918c117"
+  },
+  {
+   "n": 15,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Another paragraph gives September 21, 2014 (a Sunday); Monday contradicts it (same as Ricky #100).",
+   "id": "5ab3952e5542992ade7c6de8"
+  },
+  {
+   "n": 21,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Question wrongly assumes Friends is from the fourth album; the paragraph says Company is.",
+   "id": "5ade27e05542997c77aded7d"
+  },
+  {
+   "n": 41,
+   "parts": "C3",
+   "debatable": false,
+   "reason": "Director -> screenwriter does not establish he is no longer a director.",
+   "id": "5ae14def55429901ffe4ae4a"
+  },
+  {
+   "n": 48,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Morning glory is a common name covering many genera, not a genus, as the paragraph says.",
+   "id": "5adc6f6255429947ff173961"
+  },
+  {
+   "n": 72,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Question asks which state he currently represents; paragraph says formerly.",
+   "id": "5ab520dd5542996a3a96a02c"
+  },
+  {
+   "n": 74,
+   "parts": "C3",
+   "debatable": false,
+   "reason": "No credited designers does not mean zero designers; cannot decide which game had more.",
+   "id": "5ac029655542992a796decb3"
+  },
+  {
+   "n": 80,
+   "parts": "C3",
+   "debatable": false,
+   "reason": "Musician -> actor, band -> comedy troupe, several roles removed; not a minimal edit.",
+   "id": "5ab6ba245542995eadef007f"
+  },
+  {
+   "n": 92,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Ethnicity vs nationality (same as Wanlin #7).",
+   "id": "5ab92f52554299131ca422a9"
+  },
+  {
+   "n": 17,
+   "parts": "C2 C3",
+   "debatable": true,
+   "reason": "Combined campus size and enrollment, but evidence gives one university's campus and the other system's enrollment.",
+   "id": "5ae1fd8a5542994d89d5b2ee"
+  },
+  {
+   "n": 61,
+   "parts": "C3",
+   "debatable": true,
+   "reason": "Hard rock -> pop band does not necessarily exclude being a rock band.",
+   "id": "5ac3b4e0554299741d48a2ec"
+  },
+  {
+   "n": 98,
+   "parts": "C3",
+   "debatable": true,
+   "reason": "Article dates are not development dates (same as Wanlin #13).",
+   "id": "5a89df265542992e4fca840d"
+  }
+ ],
+ "backup": [
+  {
+   "n": 2,
+   "parts": "C3",
+   "debatable": false,
+   "reason": "Judge -> composer is enough; also moving him to Italy is unnecessary, and 'Recognized in 1985' reads unnaturally.",
+   "id": "5a8cc602554299653c1aa11a"
+  },
+  {
+   "n": 9,
+   "parts": "C3",
+   "debatable": false,
+   "reason": "Australian -> American is enough; also changing the teenagers' nationality breaks the minimal-edit rule.",
+   "id": "5abc0a5d5542993f40c73c64"
+  },
+  {
+   "n": 12,
+   "parts": "C2 C3",
+   "debatable": false,
+   "reason": "Two different people named Mark Hollis (musician and athletic director) appear in the paragraphs.",
+   "id": "5a79c1185542994bb9457065"
+  },
+  {
+   "n": 8,
+   "parts": "C2 C3",
+   "debatable": true,
+   "reason": "Question asks which was produced first; evidence gives release years, and the Pooh film includes 1960s featurettes.",
+   "id": "5a7b1023554299042af8f6c2"
+  },
+  {
+   "n": 18,
+   "parts": "C2 C3",
+   "debatable": true,
+   "reason": "First seen on TV in December 2007 does not establish the board game's release date.",
+   "id": "5a713fb15542994082a3e6f0"
+  }
+ ],
+ "consistency": [
+  {
+   "question": "Are Distortion Mirrors and OK Go both considered rock bands?",
+   "parts": "C3",
+   "debatable": true,
+   "reason": "alternative rock -> alternative pop band; same pattern as William #61 (Datsuns), rejected for consistency.",
+   "id": "5ae2120e5542997283cd23ad"
+  }
+ ]
+}

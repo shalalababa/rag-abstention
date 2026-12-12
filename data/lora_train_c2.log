@@ -1,0 +1,22 @@
+288 training items, 576 examples
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<03:20,  1.55it/s]Loading weights:   5%|▌         | 17/311 [00:00<00:10, 29.24it/s]Loading weights:  10%|█         | 32/311 [00:00<00:05, 51.80it/s]Loading weights:  18%|█▊        | 56/311 [00:01<00:02, 87.24it/s]Loading weights:  27%|██▋       | 83/311 [00:01<00:01, 126.53it/s]Loading weights:  34%|███▍      | 105/311 [00:01<00:01, 147.44it/s]Loading weights:  43%|████▎     | 133/311 [00:01<00:01, 176.99it/s]Loading weights:  50%|█████     | 156/311 [00:01<00:00, 183.35it/s]Loading weights:  57%|█████▋    | 177/311 [00:01<00:00, 187.11it/s]Loading weights:  64%|██████▎   | 198/311 [00:01<00:00, 182.69it/s]Loading weights:  71%|███████   | 220/311 [00:01<00:00, 190.01it/s]Loading weights:  78%|███████▊  | 244/311 [00:01<00:00, 199.07it/s]Loading weights:  85%|████████▌ | 265/311 [00:01<00:00, 199.49it/s]Loading weights:  92%|█████████▏| 286/311 [00:02<00:00, 201.89it/s]Loading weights:  99%|█████████▊| 307/311 [00:02<00:00, 200.87it/s]Loading weights: 100%|██████████| 311/311 [00:02<00:00, 141.13it/s]
+/home/rickybao/projects/cmsc35200/DLS-2026/project/.venv-gpu/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+trainable params: 17,432,576 || all params: 1,738,007,552 || trainable%: 1.0030
+ep 0 step 10/144 loss 1.7067 89s
+ep 0 step 20/144 loss 0.6113 177s
+ep 0 step 30/144 loss 0.2098 267s
+ep 0 step 40/144 loss 0.0877 359s
+ep 0 step 50/144 loss 0.1196 454s
+ep 0 step 60/144 loss 0.2935 545s
+ep 0 step 70/144 loss 0.1339 637s
+ep 1 step 80/144 loss 0.0702 727s
+ep 1 step 90/144 loss 0.2825 822s
+ep 1 step 100/144 loss 0.0748 918s
+ep 1 step 110/144 loss 0.0917 1014s
+ep 1 step 120/144 loss 0.3502 1109s
+ep 1 step 130/144 loss 0.0500 1206s
+ep 1 step 140/144 loss 0.0926 1297s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+saved data/lora/c2

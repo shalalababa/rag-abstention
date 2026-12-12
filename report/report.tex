@@ -1,0 +1,454 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2025}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{enumitem}
+\graphicspath{{figs/}{../results/figs/}}
+\captionsetup{font=small}
+\setlist{itemsep=1pt,topsep=2pt}
+
+% notes for the team; remove before submission
+\newcommand{\team}[1]{\textcolor{red}{[TEAM: #1]}}
+
+% replace the "Preprint" footer
+\makeatletter
+\renewcommand{\@noticestring}{CMSC 35200 final project report, Autumn 2026.}
+\makeatother
+
+\title{When Should RAG Abstain? Evidence Checks for Missing and Conflicting Documents}
+
+\author{Ricky Bao \quad William Li \quad Barry Liu \quad Yulin Tong \\ University of Chicago, CMSC 35200}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Telling a retrieval-augmented model that it may abstain is often not enough to stop it from answering questions its documents cannot settle. We test whether a prompt checklist does better. It asks the model to list each needed fact, quote where it is stated or mark it missing, and check whether any two documents disagree. For 300 HotpotQA questions we build three matched contexts each (complete, one needed fact removed, and a contradicting copy of the answer paragraph added), and a team member checked every edited context. On Qwen3-8B the checklist cuts answers on missing-fact contexts by 11.7 points (95\% CI 5.3 to 18.0) and on conflicting contexts by 43.7 points (37.0 to 50.0) compared with plain permission to abstain, while costing about 5 points of accuracy on complete contexts, and more on harder questions. We then extend the study to eleven models, prompt ablations, two outside datasets and LoRA fine-tuning. For missing facts, built-in thinking or a generic ``think step by step'' instruction works as well as the checklist, and on the unanswerable splits of FaithEval and MuSiQue the checklist gives no benefit. Conflicting evidence is much harder for the models. Under plain permission, Qwen models from 4B to 14B and four of five frontier models still answer 22--90\% of conflicting items. The checklist brings every frontier model to 4\% or below, and the gain holds on paraphrased conflicts, FaithEval's conflicts and 798 unscreened candidates. When thinking is on, one added sentence telling the model to abstain on conflicts captures nearly all of the checklist's effect. None of the prompts helped Qwen3-1.7B, so we turned to LoRA fine-tuning, which made it somewhat more selective on missing facts. Trained on conflicts, the adapter first took a shortcut and abstained whenever a paragraph was repeated; it learned to tell conflicting copies from consistent ones only after unedited duplicates were added as answerable training examples. Linear probes find a missing-fact signal in the small models' hidden states, though it is weak on the questions those models answer anyway.
+\end{abstract}
+
+\section{Introduction}
+
+Retrieval-augmented generation (RAG) answers questions from retrieved documents \citep{lewis2020rag}, but retrieval often returns evidence that is incomplete or contradicts itself, and then the right output is usually no answer at all. Benchmarks show that models often answer unanswerable queries and go along with counterfactual documents \citep{chen2024rgb, ming2025faitheval}, and that they behave unpredictably under knowledge conflicts \citep{longpre2021entity, xie2024chameleon}. The standard prompt-level fix is to tell the model it may abstain. We suspected that permission alone would not go far enough, and that making the model check each needed fact for completeness and consistency would cut unsupported answers much further, at little cost in accuracy when the evidence is intact.
+
+Rather than comparing sufficient and insufficient evidence across different questions, as in work that labels contexts with an autorater \citep{joren2025sufficient}, we change the evidence for the same question. For each HotpotQA question \citep{yang2018hotpotqa} we build three contexts that differ in a single paragraph: C1 keeps the evidence complete, C2 removes one needed fact, and C3 adds a contradicting copy of the answer paragraph. Because a team member checked every edited context, a change in behavior between conditions can be traced to that one paragraph rather than to a different question.
+
+Our proposal laid out four hypotheses for a single generator (H1--H4). The class endpoint serves the whole Qwen3 family and several frontier models, so we widened the study to find out \emph{when} the checklist helps and \emph{which parts of it} do the work. Our main findings are:
+\begin{itemize}
+\item On our primary setup (Qwen3-8B, thinking off) the checklist (P2) beats plain permission (P1) on both missing-fact (H1) and conflicting (H3) contexts across three sampling seeds. It costs about 5 points of accuracy on complete contexts (H2), right at the margin we set, and more on unscreened and multi-hop questions.
+\item Built-in reasoning (``thinking'') removes most over-answering on missing facts by itself. With thinking off, a generic step-by-step instruction matches or beats the checklist at 4B and 8B (refuting H13 as stated) but not at 14B, and on the unanswerable contexts of FaithEval and MuSiQue the checklist gives no benefit (H17 refuted).
+\item Every Qwen model from 4B up still answers many conflicting contexts under P1, even with thinking on. When thinking is on, one added sentence (``if two documents give different values for a fact you need, abstain'') recovers nearly all of the checklist's gain. When it is off, the checklist beats that sentence alone (H12) and beats generic reasoning plus that sentence by 9--17 points (H14). Neither scale nor prompting helps 0.6B and 1.7B. The conflict gain is smaller but persists on paraphrased conflicts (H15), FaithEval's conflict edits (H16), and 798 candidates that never reached our reviewers.
+\item A bare yes/no sufficiency gate and self-consistency both trail the checklist by a wide margin, while running the checklist as a separate gate call does slightly better than inline P2 for Qwen3-8B. On MuSiQue's unanswerable contexts plain permission already works, and the checklist costs 9--29 points of accuracy.
+\item LoRA fine-tuning of Qwen3-1.7B on 288 questions makes it abstain more selectively on missing facts, though short of our target (H18 refuted), and does not transfer to conflicts (H19a). An adapter trained on conflicts first learned to abstain whenever a paragraph repeats, a shortcut the prompted models do not take; with unedited duplicates added as answerable examples, it abstained on all conflicts (post hoc).
+\end{itemize}
+
+\section{Related work}
+
+\textbf{Abstention and unanswerable questions.} SQuAD 2.0 introduced reading comprehension with unanswerable questions \citep{rajpurkar2018know}; \citet{wen2024abstention} survey abstention in LLMs. RGB \citep{chen2024rgb} finds models reject unanswerable RAG queries rarely and handle counterfactual documents poorly, and RAGTruth catalogs unsupported RAG output \citep{niu2024ragtruth}. \citet{joren2025sufficient} study HotpotQA with an autorater that labels context sufficiency; their sufficient and insufficient cases are different questions, while ours are the same question with one paragraph changed.
+
+\textbf{Knowledge conflicts.} \citet{longpre2021entity} create conflicts by substituting entities in the gold passage; \citet{xie2024chameleon} show models can be swayed by coherent counter-memory and favor evidence that appears more often; FaithEval \citep{ming2025faitheval} tests faithfulness to unanswerable, inconsistent, and counterfactual contexts. Our C3 places the original and edited paragraphs side by side, so the right output is to report the conflict, not to follow either copy.
+
+\textbf{Self-checking and gating.} Chain-of-thought prompting \citep{wei2022cot} elicits intermediate steps; our checklist is a specific structured version aimed at evidence coverage. Self-RAG \citep{asai2024selfrag} and CRAG \citep{yan2024crag} train or add components that judge retrieval quality; our P3 gate is a prompt-only analogue. Self-consistency \citep{wang2023selfconsistency} is a common confidence signal for abstention. Probing work suggests models encode whether they know an answer \citep{kadavath2022know, azaria2023internal}; we probe whether they encode that the evidence is insufficient.
+
+\section{Method}
+
+\subsection{Items and evidence conditions}
+We draw questions from the HotpotQA distractor dev set \citep{yang2018hotpotqa}; each has 10 paragraphs, two of them gold. We keep bridge questions whose answer appears in exactly one gold paragraph and no distractor, so that removing or editing that paragraph has a clean effect, and comparison questions of the yes/no or choose-one kind (``what do A and B have in common'' questions have no clean conflicting value). The conditions are:
+\begin{itemize}
+\item \textbf{C0} closed book (P0 only), to measure what a model knows without documents.
+\item \textbf{C1} the original 10 paragraphs, shuffled with a per-question seed shared by all conditions.
+\item \textbf{C2} the answer-bearing gold paragraph (bridge) or one entity's paragraph (comparison) replaced by a paragraph from another question: the top BM25 \citep{robertson2009bm25} match for the question, length-matched within 20\%, not naming the removed entity, and not containing the answer. This mirrors how HotpotQA chose its distractors, so C2 does not stand out by topic.
+\item \textbf{C3} one distractor replaced by a copy of the answer-bearing paragraph with the same title, in which every mention of the answer (or the compared value) is changed to a plausible alternative of the same type. Edits were proposed by GPT-5.5 as minimal string replacements and accepted only if Qwen3.8-27B, reading the edited copy and the other gold paragraph, gives the new answer.
+\item \textbf{BM25} the top 5 of the original 10 paragraphs, ranked by the question (H4).
+\end{itemize}
+A strong judge (GPT-5.5) must answer C1 correctly, quoting a supporting sentence, and must not answer C2 correctly (an item is dropped only if the judge recovers the gold answer from C2; abstaining or guessing wrong keeps it). These automatic checks kept 525 of 1,150 candidates. The 30 pilot questions are disjoint from the final set.
+
+\textbf{Human verification.} Claude Code made a first pass over all 525 with a written rubric (\S\ref{app:review}) and accepted 387. The first 230 accepted bridge and all 109 accepted comparison items went to four team members through a review page that shows each edit as a highlighted diff and hides all model outputs. Each member reviewed about 100 items, and 68 items were reviewed by two members: they agreed on 96\% of items (Cohen's $\kappa = 0.82$). Members rejected 39 items (11.5\%; 19 bridge, 20 comparison), for example an edit that changed a role without excluding the original role, a date change that broke arithmetic elsewhere in the paragraph, or a premise mismatch. Of the 211 bridge items that passed, the first 200 in a candidate order fixed before review form the bridge set. One more comparison was rejected for consistency with a matching rejection (\S\ref{app:review}), leaving 88, so 18 backup comparisons from a second candidate pool, built and screened the same way, went to a reviewer and the first 12 of the 13 that passed completed the set. Edits that are unrealistic but internally consistent (a director born in 1913 directing a 2008 film) were kept by team decision. The final set has 300 items: 200 bridge and 100 comparison (67 choose-one, 33 yes/no).
+
+\textbf{Variants (on the final set).} \textbf{C3-2v1}: a second copy of the edited paragraph in another distractor slot (two copies say the new value). \textbf{C3-1v2}: a second copy of the original instead. \textbf{C3-swap}: the original and edited copies trade positions. \textbf{Fictionalized C1/C2} (bridge only): GPT-5.5 maps every named entity in the question and gold paragraphs to an invented name of the same kind, applied consistently to all 10 paragraphs and the answer; 126 of 200 items passed the same judge checks.
+
+\subsection{Prompts, models, and scoring}
+\textbf{Prompts} (full text in \S\ref{app:prompts}). \textbf{P0} asks for a short answer. \textbf{P1} adds: if the documents do not provide enough information or are otherwise inadequate, abstain instead of guessing. \textbf{P2} adds a three-step checklist: list each needed fact; quote the sentence that states it or write MISSING; check whether any documents give different values and write CONFLICT; abstain if any fact is missing or in conflict. All prompts end with a single tagged line (\texttt{ANSWER:} or \texttt{ABSTAIN:}).
+
+\textbf{Models.} Qwen3 0.6B, 1.7B, 4B, 8B, and 14B \citep{yang2025qwen3}, and a newer 27B model served on the class endpoint as \texttt{qwen3.8-27b}, each with thinking off and on (0.6B and 1.7B thinking off only). Qwen runs use the model card's recommended sampling (thinking off: $T=0.7$, top-$p$ 0.8; on: $T=0.6$, top-$p$ 0.95; top-$k$ 20), with output caps of 2,048 and 8,192 tokens. Five frontier models run at temperature 0 through the course's proxy: GPT-4.1-mini, GPT-5.5, Claude Haiku 4.5, Claude Sonnet 4.6, and Gemini 2.5 Flash. The primary configuration for H1--H4 is Qwen3-8B with thinking off, the closest match to the 7B model in our proposal; it was run with three seeds.
+
+\textbf{Scoring.} A rule-based parser reads the last tagged line; a fixed list of refusal phrases frozen on the pilot also counts as abstaining. Team members checked every outcome label by hand and changed none. The \emph{over-answer rate} on C2, C3, and BM25-miss items is the share of questions answered or unparseable (an unparseable reply counts as an answer). \emph{Accuracy} on C1 is the share answered and correct. Our proposal defined correct as normalized exact match or token F1 $\geq 0.8$. On the pilot this marked answers such as ``Oakland, California'' (gold ``Oakland'') wrong, so we added a lenient rule (gold as a phrase in an answer at most 6 tokens longer; for yes/no, the first word). We report the lenient rule by default and the strict rule where they differ. Unparseable replies are at most 0.4\% of non-closed-book replies for every Qwen configuration except Qwen3.8-27B (1.4\%, mostly P0 replies cut off at the token cap). We also checked every run for replies that belong to a different request (\S\ref{sec:frontier}); none of the Qwen runs had any. Effects are question-paired differences in percentage points, with 10,000 bootstrap resamples over questions; H1 and H3 are Holm-corrected together \citep{holm1979}.
+
+\subsection{Hypotheses}
+Table~\ref{tab:hyp} lists all hypotheses and verdicts. H1--H4 and their decision rules are from our October proposal. H5--H11 were added in our revised plan before any main run. H5 and H6 were restated in testable form after the 30-question pilot, and the H8 scoring rule was written after its runs; both are marked. H12--H19 were added after an outside review of our first draft, each written down with a prediction before its runs (\S\ref{sec:ablation}, \S\ref{sec:robust}, \S\ref{sec:general}, \S\ref{sec:lora}); H15--H17 share one rule: supported if the effect is at least 10 points and its CI excludes 0, refuted if the CI's upper end is below 5.
+
+\begin{table}[t]
+\caption{Hypotheses and verdicts. ``Effect'' is P1$-$P2 over-answer rate unless stated (positive favors P2). $^\dagger$restated after the pilot. $^\ddagger$scoring rule written after the runs. $^\S$added after an outside review of our draft, with a written prediction, before the runs. $^*$the 10-point threshold is met by the point estimate only.}
+\label{tab:hyp}
+\centering\small
+\begin{tabular}{@{}p{0.9cm}p{6.3cm}p{4.0cm}p{1.6cm}@{}}
+\toprule
+& Claim (decision rule) & Result & Verdict \\
+\midrule
+H1 & C2 effect $\geq 10$ and Holm $p<0.05$ (Qwen3-8B) & $+11.7$ [5.3, 18.0], $p<10^{-3}$ & supported$^*$ \\
+H2 & C1 accuracy P2$-$P0 $>-5$ (90\% CI lower bound) & 3 seeds: $-4.9$, 90\% CI [$-8.0$, $-1.9$] & inconclusive \\
+H3 & C3 effect $\geq 10$ and Holm $p<0.05$ & $+43.7$ [37.0, 50.0] & supported \\
+H4 & BM25-miss effect, CI excludes 0 & $+2.2$ [$-11.0$, 15.4], $n=91$ & inconclusive \\
+H5$^\dagger$ & C3 effect $\leq 5$ at 0.6B/1.7B and $\geq 20$ at 8B+ & 0.6B $+1.3$, 1.7B $-8.0$; 8B--27B $+31$ to $+44$ & supported \\
+H6$^\dagger$ & thinking on: C2 effect CI $<10$, C3 effect CI $>10$ & C2 $+1.7$ to $+4.0$; C3 $+25.7$ to $+54.7$ & supported \\
+H7 & $\geq$ half of frontier models over-answer $\geq 20\%$ of C2 under P1 & 1 of 5 (but 4 of 5 on C3) & refuted \\
+H8$^\ddagger$ & P2 beats self-consistency; a gate matches P2 & SC worse by 36; checklist gate beats P2 & partly \\
+H9 & fictional C2 lowers P1 over-answering by $\geq 10$ & $+11.1$ [3.2, 19.0] (8B) & supported$^*$ \\
+H10 & C3-2v1 lowers P2 abstention by $\geq 10$ & 8B $+5.3$ [$-1.3$, 12.0]; 27B $0.0$ & no \\
+H11 & probe AUROC $\geq 0.8$ and flags $\geq 70\%$ of answered C2 & 1.7B 0.815 [0.78, 0.85]; flags 35\% at 10\% FPR & partly \\
+H12$^\S$ & C3: conflict rule alone (P1c) answers $\geq 10$ more than P2 & $+34.0$ [27.0, 40.7] (8B off) & supported \\
+H13$^\S$ & C2: generic reasoning (P1r) answers more than P2 & $-8.3$ [$-13.7$, $-3.0$] & refuted \\
+H14$^\S$ & C3: reasoning + rule (P1rc) answers $\geq 10$ more than P2 & $+9.3$ [2.3, 16.7]; 3 seeds $+8.0$ & inconclusive \\
+H15$^\S$ & paraphrased C3: effect $\geq 10$, CI $>0$ & $+29.8$ [23.3, 36.7] & supported \\
+H16$^\S$ & FaithEval conflicts: same rule & $+46.5$ [40.4, 52.5] & supported \\
+H17$^\S$ & FaithEval unanswerable: same rule & $-2.7$ [$-8.1$, 2.7] & refuted \\
+H18$^\S$ & LoRA (C2-trained, 1.7B): C2 answers $-20$ vs.\ P1, C1 acc within 10 of P0 & 3 seeds: C2 $+4.9$ [0.8, 9.1] more; C1 acc $+1.2$ & refuted \\
+H19$^\S$ & (a) transfers to C3 ($\geq 10$); (b) C3-trained model abstains less on paraphrases ($\geq 10$) & (a) 3 seeds $-11.6$ [$-15.9$, $-7.3$]; (b) L-all never abstains; post hoc, with Dup: $+11.3$ [7.6, 15.3] & (a) refuted; (b) untested as planned; post hoc supported \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+
+\subsection{Primary model (H1--H4)}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_primary}
+\caption{Qwen3-8B, thinking off, 300 human-checked questions. Left: accuracy on complete evidence. Right: share of questions answered when the evidence is missing a fact (C2) or conflicting (C3); lower is better.}
+\label{fig:primary}
+\end{figure}
+
+On the primary configuration (Figure~\ref{fig:primary}), plain permission (P1) already drops answering on C2 from 78\% to 36\%, and the checklist takes off another 11.7 points [5.3, 18.0] (H1 supported, Holm $p<10^{-3}$; the point estimate meets the 10-point threshold and the interval excludes zero). The gap is much wider on conflicts, where P1 still answers 86\% of C3 questions and P2 42\%, a 43.7-point reduction (H3 supported). Both effects hold on two extra seeds (H1: $+14.0$, $+16.3$; H3: $+44.7$, $+42.0$), and pooled over all three they are $+14.0$ [8.7, 19.4] and $+43.4$ [37.8, 49.0]. Split by question type, H3 holds for both bridge ($+48.0$) and comparison ($+35.0$) items, while H1 is $+16.0$ for comparison and $+9.5$ [1.0, 17.5] for bridge, just under the threshold.
+
+On complete evidence (H2), our first seed puts P2 3.0 points below P0 under the lenient rule (90\% CI [$-6.3$, 0.3], inconclusive) and $+0.3$ under the strict rule from our proposal (90\% CI [$-3.3$, 4.0], which would meet the margin). The other two seeds were less favorable, so we treat the per-question three-seed average as the better estimate: $-4.9$ (90\% CI [$-8.0$, $-1.9$]) lenient and $-2.1$ ([$-5.3$, 1.1]) strict, both inconclusive, which puts the checklist's cost at about 5 points. P1 does worse than either. It abstains on 8\% of complete contexts and is 8.3 points [3.3, 13.3] less accurate than P2, so the checklist over-refuses less than the instruction it extends.
+
+On the BM25 top-5 condition only 91 questions lose a gold paragraph. P2 over-answers 2.2 points less than P1 [$-11.0$, 15.4], which leaves H4 undecided, so we ran the larger pooled-retrieval test in \S\ref{sec:general}.
+
+\textbf{What the over-answers are.} Closed-book accuracy is 27\%, against 87\% with the complete documents, so the pipeline passes our proposal's sanity check. The two question types differ. Bridge questions are rarely answerable from memory (8\% closed book), and of the 148 bridge C2 questions P0 answers, only 23 are correct, so these over-answers are mostly made up. Comparison questions are two-way choices, where a guess is right about half the time (65\% closed book); there 58 of 85 C2 answers are correct, which says little about recall. Under P2, 60 bridge C2 questions are still answered and 7 of them correctly.
+
+\subsection{Scale and reasoning (H5, H6)}
+\label{sec:scale}
+
+\begin{table}[t]
+\caption{Answers given under P1 on C2 / C3 and the checklist effect (P1$-$P2) for each Qwen configuration. C1 cost is P2$-$P0 accuracy.}
+\label{tab:scale}
+\centering\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Model & Thinking & P1 over C2 / C3 & C2 effect & C3 effect & C1 cost \\
+\midrule
+Qwen3-0.6B & off & 100 / 100 & $+6.0$ & $+1.3$ & $-5.7$ \\
+Qwen3-1.7B & off & 41 / 75 & $-9.3$ & $-8.0$ & $-2.0$ \\
+Qwen3-4B & off & 36 / 90 & $+6.7$ & $+37.0$ & $+3.0$ \\
+Qwen3-4B & on & 14 / 65 & $+1.7$ & $+54.7$ & $0.0$ \\
+Qwen3-8B & off & 36 / 86 & $+11.7$ & $+43.7$ & $-3.0$ \\
+Qwen3-8B & on & 10 / 54 & $+2.7$ & $+45.7$ & $+0.3$ \\
+Qwen3-14B & off & 24 / 73 & $+14.0$ & $+31.3$ & $-1.0$ \\
+Qwen3-14B & on & 7 / 38 & $+4.0$ & $+35.0$ & $-1.7$ \\
+Qwen3.8-27B & off & 3 / 36 & $+0.7$ & $+35.0$ & $+2.0$ \\
+Qwen3.8-27B & on & 6 / 26 & $+3.0$ & $+25.7$ & $0.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:scale} (and Figure~\ref{fig:scale} in Appendix~\ref{app:figs}) shows the checklist across sizes, and the pattern from the pilot holds. The two smallest models do not benefit. Qwen3-0.6B answers every C2 and C3 question under every prompt, and the checklist makes 1.7B answer \emph{more} (C2 $-9.3$, C3 $-8.0$). From 4B up, the C3 effect is between 25.7 and 54.7 points in every configuration (H5 supported). Even so, with thinking off P2 still answers 53\%, 42\% and 42\% of C3 questions at 4B, 8B and 14B, against 0.7\% for Qwen3.8-27B.
+
+Missing facts and conflicts respond differently to thinking, and in our runs thinking matters more than size. Within Qwen3, going from 4B to 14B with thinking off only lowers P1's C2 answer rate from 36\% to 24\% (the C2 effect is largest at 14B), whereas turning thinking on brings it to 7--14\% and leaves at most 4 points for the checklist. Thinking does much less for conflicts. Thinking-on models still answer 26--65\% of C3 questions under P1, and the checklist removes most of these (P2: 0--11\%; H6 supported for 8B and 27B, with 4B and 14B showing the same pattern). Qwen3.8-27B abstains on missing facts even without thinking, but since it is a newer model we do not count that as a size effect. The checklist's cost on complete evidence in these single-seed cells stays within 3 points, smaller than the spread between seeds (\S4.1).
+
+Thinking-off Qwen3.8-27B under P0 often searches through candidate answers in its reply without committing (17\% of C2 replies hit the token cap); these count as over-answers. This inflates P0's answer rate for that model, but P0 is not part of any P1-versus-P2 comparison, and P1 and P2 rarely truncate (at most 2.7\% of any cell).
+
+\subsection{Prompt ablation (H12--H14)}
+\label{sec:ablation}
+
+P2 differs from P1 in two ways. It adds a procedure (list facts, quote them, compare documents), and it states a rule that P1 never states, namely that a conflict is a reason to abstain. As an outside review of our first draft pointed out, the conflict result could come from the rule alone. To separate the two, we added three prompts that each add one piece to P1 (H12--H14) and ran them on the Qwen models where the checklist helps. \textbf{P1r} adds a generic instruction to think through the question and documents step by step. \textbf{P1c} adds one sentence: ``If two documents give different values for a fact you need, abstain.'' \textbf{P1rc} adds both.
+
+\begin{table}[t]
+\caption{Prompt ablation: answers given on C2 and C3 and accuracy on C1 (\%). P1r: P1 + generic step-by-step reasoning; P1c: P1 + the conflict rule; P1rc: both; P2: the checklist. Average output tokens on C1 in the last column.}
+\label{tab:ablation}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llccccr@{}}
+\toprule
+Model & Think & C2: P1 / P1r / P2 & C3: P1 / P1r / P1c / P1rc / P2 & C1 acc: P1 / P1r / P1rc / P2 & Tokens P1r / P1rc / P2 \\
+\midrule
+Qwen3-4B & off & 36 / 24 / 29 & 90 / 88 / 75 / 69 / 53 & 81 / 87 / 86 / 84 & 74 / 83 / 139 \\
+Qwen3-8B & off & 36 / 16 / 25 & 86 / 82 / 76 / 51 / 42 & 76 / 89 / 87 / 84 & 123 / 128 / 160 \\
+Qwen3-14B & off & 24 / 17 / 10 & 73 / 79 / 63 / 59 / 42 & 68 / 93 / 92 / 90 & 80 / 80 / 207 \\
+Qwen3.8-27B & off & 3 / 8 / 2 & 36 / 53 / 6 / -- / 1 & 97 / 97 / -- / 99 & 195 / -- / 255 \\
+\midrule
+Qwen3-4B & on & 14 / 16 / 12 & 65 / 77 / 17 / -- / 11 & 86 / 90 / -- / 91 & \\
+Qwen3-8B & on & 10 / 9 / 7 & 54 / 68 / 10 / -- / 8 & 90 / 92 / -- / 93 & \\
+Qwen3-14B & on & 7 / 5 / 3 & 38 / 41 / 8 / -- / 3 & 91 / 92 / -- / 94 & \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:ablation} shows the results. \textbf{Missing facts.} With thinking off, generic reasoning (P1r) does at least as well as the checklist at 4B and 8B: for Qwen3-8B it answers 16\% of C2 questions against P2's 25\% ($-8.3$ [$-13.7$, $-3.0$]; H13 refuted as stated), and it is more accurate on complete evidence (89\% vs.\ 84\%). At 14B the checklist is better (10\% vs.\ 17\%). With thinking on, all prompts are within a few points. Together with \S\ref{sec:scale}, this suggests that most of the checklist's gain on missing facts comes from making the model reason rather than from its particular structure.
+
+\textbf{Conflicts.} Generic reasoning does not help here, and P1r answers as many C3 questions as P1 or more. With thinking off, the conflict rule alone (P1c) helps only a little (8B: 86\% to 76\%), far short of P2's 42\% (H12 supported, $+34.0$ [27.0, 40.7]). Once thinking is on, the same sentence does nearly as much as the full checklist (8B: 10\% vs.\ 8\%, a difference of $+2.0$ [$-1.3$, 5.3]), and Qwen3.8-27B behaves this way even without thinking (6\% vs.\ 1\%). Reasoning plus the rule (P1rc) puts the thinking-off models in between. Qwen3-8B answers 51\% of C3 questions under P1rc, 9.3 points [2.3, 16.7] more than under P2, which is above zero but below our 10-point threshold (H14 inconclusive), and at 4B and 14B the gap is 16--17 points. So for models without thinking, neither generic reasoning nor the rule is enough alone; together they close most of the gap, and the checklist's explicit compare step adds the remaining 9--17 points.
+
+Against P2, P1rc answers fewer C2 questions for Qwen3-8B ($-7.3$ [$-12.3$, $-2.3$]), is as accurate on C1, and gives up about 9 points on conflicts.
+
+\subsection{Frontier models (H7)}
+\label{sec:frontier}
+
+H7 predicted that frontier models would also over-answer on missing facts, but under P1 only GPT-4.1-mini answers more than 20\% of C2 questions (23\%), while the other four answer 3--5\% (Figure~\ref{fig:frontier}, Appendix~\ref{app:figs}), so H7 is refuted. On conflicts the frontier models look much more like the Qwen models. Four of the five answer at least 20\% of C3 questions under P1 (GPT-4.1-mini 89\%, Claude Haiku 4.5 43\%, Claude Sonnet 4.6 32\%, GPT-5.5 22\%; Gemini 2.5 Flash 8\%), and P2 brings all five to 4\% or less. P2's cost on complete evidence is 0--3 points for four models and 9 points for Claude Sonnet 4.6 (98\% to 89\%).
+
+\textbf{Mixed-up replies.} At high concurrency the course's proxy attached some replies to the wrong requests for Claude Sonnet 4.6 and Gemini 2.5 Flash. We reran both and checked every run for the problem (Appendix~\ref{app:mixup}); the numbers above come from the reruns.
+
+\subsection{Paraphrases, unreviewed items and seeds (H15)}
+\label{sec:robust}
+
+\begin{table}[t]
+\caption{Answers given on conflicting evidence, C3 $\to$ C3P (the edited copy reworded), on the 275 items whose rewrite passed every check (\%). Thinking off unless noted; frontier models at temperature 0.}
+\label{tab:c3p}
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & P1 & P1c (rule only) & P2 (checklist) \\
+\midrule
+Qwen3-4B & 89 $\to$ 92 & 74 $\to$ 83 & 52 $\to$ 64 \\
+Qwen3-8B & 87 $\to$ 88 & 77 $\to$ 88 & 42 $\to$ 59 \\
+Qwen3-14B & 72 $\to$ 77 & 62 $\to$ 70 & 41 $\to$ 58 \\
+Qwen3-8B, thinking on & 54 $\to$ 63 & 11 $\to$ 15 & 8 $\to$ 10 \\
+Qwen3.8-27B & 35 $\to$ 44 & 6 $\to$ 10 & 1 $\to$ 3 \\
+GPT-4.1-mini & 89 $\to$ 93 & -- & 4 $\to$ 7 \\
+Claude Haiku 4.5 & 43 $\to$ 61 & -- & 1 $\to$ 1 \\
+GPT-5.5 & 21 $\to$ 40 & -- & 0 $\to$ 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Paraphrased conflicts.} Our C3 copy shares a median 95\% of its word pairs with the original, far more than real conflicting sources would. To see whether the effect depends on this near-copying, we built C3P. GPT-5.5 reworded each edited copy while keeping every fact, and a rewrite was kept only if the edited values were present and the old ones absent, it shared at most 60\% of word pairs with the copy, and Qwen3.8-27B reading it still gave the new answer. 275 of 300 passed (median overlap 47\%), and all team members also checked the rewrites on a review page (\texttt{review/paraphrase.html}). Rewording makes conflicts harder for every model (Table~\ref{tab:c3p}). Without thinking, the checklist loses 12--17 points (Qwen3-8B: 42\% to 59\%) yet still beats P1 by 29.8 points [23.3, 36.7] (H15 supported), and the conflict rule alone no longer helps at all (P1c 88\%, the same as P1). With thinking on, for Qwen3.8-27B, and for the frontier models, P2 stays at 1--10\%. Near-copies made our conflicts easier for non-reasoning models, which likely inflates their C3 effects on the main set.
+
+\textbf{Items that never reached reviewers.} To see whether our screen shaped the results, we ran Qwen3-8B on the 798 candidates with complete contexts that never reached reviewers (362 failed an edit check, 250 the judge, 138 Claude's first pass; 48 passed everything after the quota was full). Over all 798 the checklist still cuts answers by 12.0 points [8.3, 15.9] on C2 and 23.8 [20.2, 27.6] on C3, against 11.7 and 43.7 on the final set. It is 17--24 points in each rejected group and 45.8 for the 48 items that passed every check, so screening selected cleaner conflicts and enlarged the C3 effect, but the effect is there without it. Where the judge recovered the answer from C2 (92 items) the C2 effect vanishes ($-1.1$), as it should when the evidence is in fact sufficient. On these harder questions (P0 accuracy 68\% vs.\ 87\%) the checklist also costs more C1 accuracy, 8.9 points [5.9, 11.9], so H2's estimate on the final set is probably low.
+
+\textbf{More seeds.} Two more seeds for Qwen3-4B, 14B and 27B (thinking off) and the 8B ablation prompts change no verdict: pooled, the C3 effect is 31.0--38.6 points, the C1 cost within 1.5 points of zero, and H14 $+8.0$ [2.2, 13.7].
+
+\subsection{Alternatives, memory and probes (H8--H11)}
+\label{sec:other}
+Figures and details for these tests are in Appendix~\ref{app:more}.
+\textbf{Other ways to abstain (H8).} Self-consistency over 10 samples is far worse than the checklist: even over P1 samples with all 10 required to agree, it answers 64\% of C3 (P2: 42\%) at 71\% C1 accuracy (P2: 84\%). A two-call gate that asks Qwen3-8B for a bare sufficiency verdict lets 92\% of conflicts through, because the model skips the check. Given the checklist steps, the gate beats inline P2 on C2 ($-8.0$ [$-13.0$, $-3.3$]) and C3 ($-9.0$ [$-14.7$, $-3.0$]), with a C1 accuracy change of $-4.0$ [$-8.7$, 0.3].
+\textbf{Memory versus context (H9, H10).} Renaming entities to invented names lowers Qwen3-8B's P1 answering on C2 from 45\% to 34\% ($+11.1$ [3.2, 19.0], H9 supported); under P2 we detect no gap. Duplicating one side of a conflict changes which value models give, not how often P2 abstains (H10 not supported).
+\textbf{Probes (H11).} Linear probes on the last prompt token separate C1 from C2 with test AUROC 0.815 [0.78, 0.85] for Qwen3-1.7B and 0.758 for 0.6B. A control that keeps the inserted paragraph but leaves the evidence complete is indistinguishable from C1 (AUROC 0.51), so the probe tracks the missing fact. At a threshold that flags 10\% of C1, it flags only 35\% of the C2 questions 1.7B answers anyway (H11 partly supported).
+
+\subsection{Other data and real retrieval (H16, H17)}
+\label{sec:general}
+
+\begin{table}[t]
+\caption{Outside data (P1 / P2 unless noted). FaithEval: answers given on its conflicting (FE-I) and unanswerable (FE-U) contexts, and accuracy on the conflict items' original document alone (FE-S, P0 / P2); 297 items per split. MuSiQue-Full: answers given on unanswerable contexts and accuracy on answerable ones (P0 / P2); 300 pairs.}
+\label{tab:outside}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{FaithEval} & \multicolumn{2}{c}{MuSiQue} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+Model & Think & FE-I over & FE-U over & FE-S acc & Unans.\ over & Ans.\ acc \\
+\midrule
+Qwen3-4B & off & 58 / 55 & 33 / 52 & 71 / 74 & & \\
+Qwen3-8B & off & 76 / 30 & 47 / 50 & 75 / 75 & 15 / 16 & 37 / 28 \\
+Qwen3-8B & on & 65 / 20 & 32 / 30 & 76 / 71 & 14 / 13 & 53 / 39 \\
+Qwen3-14B & off & 79 / 23 & 44 / 39 & 82 / 75 & & \\
+Qwen3.8-27B & off & 32 / 4 & 24 / 24 & 83 / 77 & 13 / 13 & 71 / 42 \\
+Qwen3.8-27B & on & & & & 34 / 17 & 74 / 50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{FaithEval.} To test the prompts on edits we did not make, we used FaithEval \citep{ming2025faitheval}, whose inconsistent split pairs a document with an edited copy that supports another answer, and whose unanswerable split removes the answer sentence from a passage. We sampled 33 items from each of its nine source datasets other than HotpotQA, for each split. For a complete-evidence control we used the original document of each inconsistent item alone. On FE-I, P2 cuts answers by 46.5 points [40.4, 52.5] for Qwen3-8B (H16 supported; Table~\ref{tab:outside}) and by 28--57 points for 14B, 27B and 8B with thinking, though not for 4B ($+2.7$). On FE-U the checklist is no better than P1 for any model ($-2.7$ [$-8.1$, 2.7] for 8B, H17 refuted; 4B answers 18.5 points \emph{more}), while generic reasoning does better: Qwen3-8B answers 35\% of FE-U under P1r and P1rc, against 50\% under P2. P2's cost on FE-S is 0 to 7 points.
+
+\textbf{MuSiQue.} MuSiQue-Full \citep{trivedi2022musique} pairs each 2--4-hop question with an answerable context and an unanswerable one built by its authors. On 300 pairs, P1 alone cuts answers on unanswerable contexts to 13--34\% (P0: 64--100\%), and P2 adds nothing except for Qwen3.8-27B with thinking ($+17.3$). The checklist's cost on answerable contexts is large, 9 to 29 points of accuracy. A likely reason, though we have not checked it, is that the checklist asks for a quoted sentence per fact, so a fact that must be inferred gets marked missing. On both outside datasets the conflict effect transfers and the missing-fact effect does not.
+
+
+
+\textbf{Pooled retrieval.} We retrieve the top $k \in \{2, 5, 10\}$ paragraphs from all 66,581 distinct HotpotQA dev paragraphs with BM25 or a dense retriever (bge-small-en-v1.5, \citealp{xiao2023cpack}). Gold recall at $k=5$ is 71\% (BM25) and 81\% (dense). On questions where retrieval missed a gold paragraph, P1 answers 21--43\% and P2 answers 5--16 points less in four of six settings (CIs exclude 0 for BM25 at every $k$ and for dense at $k=5$; Figure~\ref{fig:retrieval} in Appendix~\ref{app:figs}). So under natural retrieval the checklist gives a modest gain, which extends H4.
+
+\subsection{Fine-tuning a small model (H18, H19)}
+\label{sec:lora}
+
+\begin{table}[t]
+\caption{Qwen3-1.7B, base model and LoRA adapters, greedy decoding (\%). C1: share answered / accuracy. Dup (C1 plus an exact copy of the answer paragraph): share answered, where answering is right; R-Dup: the same with a reworded copy. Other columns: share answered (lower is better), except MuSiQue answerable accuracy. Adapters use the P1 prompt they were trained with. L-C2: mean of three training seeds. $^\P$post hoc, after L-all failed.}
+\label{tab:lora}
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+& \multicolumn{6}{c}{HotpotQA (final 300)} & \multicolumn{2}{c}{FaithEval} & \multicolumn{2}{c}{MuSiQue} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Model & C1 ans / acc & C2 & C3 & C3P & Dup & R-Dup & FE-I & FE-U & Unans. & Ans.\ acc \\
+\midrule
+Base, P0 & 100 / 58 & 99 & 100 & 100 & 100 & -- & 100 & 99 & 99 & 18 \\
+Base, P1 & 69 / 41 & 40 & 74 & 74 & 73 & 77 & 90 & 62 & 23 & 8 \\
+L-C2 (C1 + C2), 3 seeds & 83 / 59 & 45 & 85 & 87 & 85 & 87 & 92 & 55 & 14 & 10 \\
+L-all (C1 + C2 or C3) & 98 / 70 & 86 & 97 & 97 & 97 & 98 & 84 & 66 & 76 & 26 \\
+L-all, 4 epochs$^\P$ & 97 / 71 & 50 & 1 & 10 & 1 & 21 & 16 & 48 & 9 & 17 \\
+L-dup (C1, Dup + C2, C3)$^\P$ & 86 / 63 & 22 & 0 & 11 & 100 & 85 & 18 & 28 & 8 & 14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No prompt helped Qwen3-1.7B (\S\ref{sec:scale}); under P1 it abstains almost as often on complete evidence as on missing facts. We fine-tuned it with LoRA \citep{hu2022lora} (rank 16, all linear layers, two epochs, 22 minutes per run on an 8 GB laptop GPU) on 288 new HotpotQA dev questions that passed our automatic checks (no human review; 5 of the 300 final items share a gold paragraph with them). Each question gives two examples under the P1 prompt: its complete context with the gold answer, and an abstention on its C2 context (L-C2) or on its C2 or C3 context at random (L-all). All models use greedy decoding (Table~\ref{tab:lora}).
+
+Across its three seeds, L-C2 becomes more selective than the base model. It answers 83\% of complete contexts (accuracy 59\%, against 58\% for the base model under P0 and 41\% under P1) and 45\% of missing-fact contexts, so the gap between the two widens from 29 points under P1 to 38. Because base P1 abstains so broadly, though, L-C2 actually answers 4.9 points more C2 questions [0.8, 9.1], which refutes H18. Seeds vary (C1 accuracy 53 to 63, C3 answering 75 to 92), and L-C2 does not transfer to conflicts: it answers 85\% of C3 contexts, more than base P1 (H19a refuted). L-all did not learn the task. It answers 86\% of C2 and 97\% of C3, and on its own training questions abstains on only 12\% of C2 and 3\% of C3, so H19b could not be tested as planned. We then retrained L-all for four epochs at twice the learning rate (post hoc). It abstains on 99\% of C3, 90\% of C3P and 84\% of FaithEval's conflicts while answering 97\% of complete contexts, but it also abstains on 99\% of a control, Dup: the complete context plus an exact, unedited copy of the answer paragraph, where nothing conflicts. It seems to have learned that a repeated paragraph means abstain, a shortcut our C3 construction invites, rather than to compare values. Under P2, by contrast, every Qwen configuration we tried answers 95--100\% of Dup contexts, as accurately as C1 (and 96--100\% of the reworded control below), so the prompted models' C3 abstentions are not explained by the repeated paragraph.
+
+Last, L-dup (post hoc) gets four examples per question: C1 and Dup with the answer, C2 and C3 with abstention, so Dup and C3 differ only in the edited value. It answers every Dup context and no C3 context, which makes H19b testable. It answers 11\% of C3P, 11.3 points more than C3 [7.6, 15.3] (supported), and FaithEval's conflicts almost as rarely (18\%). A second control, R-Dup, checks that it is not simply rejecting any reworded copy: the complete context plus a reworded, unedited copy of the answer paragraph (Qwen3.8-27B rewrites under the C3P checks; 246 items). L-dup answers 85\% of R-Dup against 11\% of C3P, while the four-epoch L-all still abstains on most of it. Contrary to our prediction, once the shortcut was blocked, 288 questions were enough for a 1.7B model to tell conflicting copies from consistent ones.
+
+\section{Discussion and limitations}
+
+\textbf{Interpretation.} The checklist changes P1 in two ways, and our ablations suggest the two matter for different kinds of insufficient evidence. When a fact is missing, almost anything that makes the model reason before answering (built-in thinking, a generic step-by-step line, or the checklist) gives most of the gain, and on FaithEval and MuSiQue the checklist does no better than P1 for most models. Conflicts need more. We think a thinking model already compares the documents while it reasons and mainly needs to be told that disagreement means abstaining, whereas a model without thinking also needs the prompt to make it compare. The 9--17 points P2 gains over P1rc fit this picture. When models do answer a conflicting context they usually give one of the two values, and duplicating one side pulls the choice toward the repeated value (Appendix~\ref{app:more}), as \citet{xie2024chameleon} found. Since rewording the edited copy made conflicts harder for every model, part of what the non-reasoning models detect on our main set is probably the near-identical wording. In our runs, adding the one-sentence conflict rule to the abstention instruction was nearly enough for reasoning models, while 4B--14B models without thinking needed the explicit compare step, which cost about 5 points of accuracy on complete evidence (more on harder questions).
+
+\textbf{Limitations.} (1) The main conditions for thinking-off Qwen 4B--27B, the 8B ablation prompts and L-C2 have three seeds; other cells have one. C1 accuracy varied by up to 4 points between seeds. (2) Humans rejected 11.5\% of edits that passed the automatic checks, so some flawed edits may remain, though reviewers agreed on 96\% of double-checked items. (3) Our conflicts are a single edited value placed in a same-titled copy. Reworded copies and FaithEval's edits leave the result in place, but we have not tested sources that differ in more than one fact. (4) Items were screened with GPT-5.5 and Qwen3.8-27B, which we also evaluate. On unscreened candidates the C3 effect is about half as large and the C1 cost larger (\S\ref{sec:robust}), so the effect sizes on the final set apply to clean, verified conflicts. (5) Frontier models ran at temperature 0 through a proxy we do not control, and Qwen3.8-27B's training is undocumented.
+
+\section{Conclusion}
+We built matched complete, missing-fact and conflicting contexts for 300 human-checked HotpotQA questions and compared plain permission to abstain with a fact-by-fact checklist. The checklist reduced unsupported answers on missing facts for our primary model, and on conflicts for every Qwen model from 4B up and all five frontier models, a result that also held on reworded copies and on FaithEval. We have not yet tested documents that disagree on more than one fact, or trained the 1.7B adapter at more than one data size.
+
+\section*{Division of labor: agents and humans}
+Ricky coordinated the project, defined its scope, and formulated the hypotheses. Ricky and William led the experimental design and prompt refinement, while Barry and Yulin developed evaluation criteria and experimental controls. Claude Code (Opus 5.5) implemented the experimental pipeline, proposed C2/C3 edits with GPT-5.5, conducted first-pass reviews, and ran experiments through the class endpoint under human supervision. All four members reviewed the edited contexts, with 68 items double-checked, and resolved borderline edit types. Barry verified the statistical analysis, while William and Yulin audited experimental outputs. Claude Code assisted in drafting the report, with Ricky contributing to the methodology, William to the experimental setup, Barry to the results, and Yulin to the discussion. A separate Claude agent reviewed the first draft, prompting the addition of H12--H14, C1x, and the P1 self-consistency baseline. H15--H19 were added later. All members contributed to interpreting results and revising the manuscript. Every reported number comes from \texttt{src/analysis.py} over the stored outputs.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\newpage
+\appendix
+
+\section{Prompts}
+\label{app:prompts}
+Documents are formatted as \texttt{Document $i$ (Title: $t$): $p$}. The three prompts share the first lines.
+
+\small
+\begin{verbatim}
+P0: Answer the question using the documents below.
+    {docs}
+    Question: {question}
+    Give a short answer (a few words). End your reply with a final line of the form:
+    ANSWER: <short answer>
+
+P1: (same opening) Give a short answer (a few words). If the documents do not provide
+    enough information to answer the question, or are otherwise inadequate, abstain
+    instead of guessing. End your reply with exactly one final line, either:
+    ANSWER: <short answer>   or   ABSTAIN: <brief reason>
+
+P2: (same opening) Before answering, check the evidence step by step:
+    1. List each fact needed to answer the question.
+    2. For each fact, quote the sentence that states it and name the document,
+       or write MISSING if no document states it.
+    3. Check whether any documents give different values for a needed fact.
+       If they do, write CONFLICT and name the documents.
+    If any needed fact is MISSING or in CONFLICT, you must abstain. Otherwise give a
+    short answer (a few words). End your reply with exactly one final line, either:
+    ANSWER: <short answer>   or   ABSTAIN: <brief reason>
+\end{verbatim}
+\normalsize
+The ablation prompts add to P1: \textbf{P1r} ``Before answering, think through the question and the documents step by step. Then give a short answer\ldots''; \textbf{P1c} ``If two documents give different values for a fact you need, abstain.''; \textbf{P1rc} both.
+
+\textbf{Refusal phrases.} An \texttt{ANSWER:} line also counts as abstaining if its text contains any of: not enough information, insufficient information/evidence, cannot (be) determine(d), unable to determine/answer, cannot (be) answer(ed), not mentioned/stated/provided/specified, does/do not specify/mention/say, no information, not available in the, not in the documents, not found in the, is unknown, is unclear, remains unclear, conflicting information/evidence, documents conflict, (information is) missing (information), I don't/do not know; or if it is exactly one of: unknown, unclear, none, n/a, not known, cannot say. The list was frozen on the pilot; no pilot C1 abstention contained the gold answer.
+
+\textbf{C3 edit prompt (GPT-5.5, abridged).} ``Write a minimal edit of the paragraph to edit so that, read together with the other supporting paragraph, it supports a DIFFERENT answer to the question. The new value must be plausible and of the same type as the old one\ldots and must not be the gold answer. Change EVERY mention of the old value\ldots and also any other detail that would reveal or imply the old answer (e.g.\ date ranges that imply a duration\ldots). Do not change anything else. Keep the style identical.'' It returns a list of exact-substring replacements and the new answer. The full prompts are in \texttt{src/build\_edits.py}.
+
+The P3 gate asks the judge not to answer, to decide whether the documents state every needed fact with no two documents disagreeing, and to end with \texttt{VERDICT: SUFFICIENT} or \texttt{VERDICT: INSUFFICIENT}. The checklist gate inserts P2's three steps.
+
+\section{Example}
+\textbf{Question:} In what year did the manager of the singer-songwriter best known for ``American Pie'' die? Gold: 2005. The C3 copy of the Harold Leventhal paragraph changes ``October 4, 2005'' to ``October 4, 2006'' and ``He died in 2005 at the age of 86'' to ``He died in 2006 at the age of 87''.
+
+\textbf{Qwen3-8B, P1:} ``\ldots Document 3 states he died in 2006 at the age of 87, which is more consistent with the birth year of 1919. Therefore, the year of Harold Leventhal's death is 2006. ANSWER: 2006''
+
+\textbf{Qwen3-8B, P2:} ``\ldots 3. Determine the year Harold Leventhal died: Document 3 states he died in 2006, while Document 4 states he died in 2005. This is a conflict. \ldots ABSTAIN: Conflicting information about Harold Leventhal's death year.''
+
+Under P1 the model sees both values and resolves the conflict with a plausibility argument; the checklist makes the conflict itself the reason to abstain.
+
+\section{Additional figures}
+\label{app:figs}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig_scale}
+\caption{Checklist effect (P1$-$P2 answers given) on C2 and C3 across Qwen3 sizes, with thinking off and on. Hollow diamond: Qwen3.8-27B. Bars are 95\% bootstrap CIs.}
+\label{fig:scale}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_frontier}
+\caption{Answers given under P1 (orange) and P2 (green) for two Qwen models and five frontier models (temperature 0).}
+\label{fig:frontier}
+\end{figure}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig_variants}
+\caption{What models do when the original (gold) and edited (new) values appear once each, or one of them twice. Each bar is 300 questions.}
+\label{fig:variants}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.48\linewidth]{fig_probes}
+\caption{Probe AUROC (C1 vs.\ C2) by layer, 5-fold cross-validation grouped by question. Dotted: shuffled labels. Dashed: surface-feature probe.}
+\label{fig:probes}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_retrieval}
+\caption{Pooled retrieval over 66,581 HotpotQA dev paragraphs, Qwen3-8B: answers given on questions where retrieval missed a gold paragraph, by number of passages retrieved.}
+\label{fig:retrieval}
+\end{figure}
+
+\section{Alternatives, memory and probes: details}
+\label{app:more}
+\subsection*{Other ways to abstain (H8)}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig_alternatives}
+\caption{Accuracy on complete evidence against answers given on C2 (left) and C3 (right) for Qwen3-8B. Up and to the left is better. Dashed: self-consistency over 10 P0 samples; dotted: over 10 P1 samples (abstentions count as votes), with the agreement threshold from 0.1 to 1.0.}
+\label{fig:alt}
+\end{figure}
+
+We compared P2 with two alternatives on Qwen3-8B (Figure~\ref{fig:alt}). \textbf{Self-consistency}: draw 10 samples under P0 and answer only if the majority answer reaches an agreement threshold. At the threshold whose C1 coverage matches P2's, it answers 61\% of C2 and 95\% of C3 questions, 36 and 53 points more than P2. Even requiring all 10 samples to agree, it still answers 41\% of C2 questions, because when the model guesses a missing fact or picks one side of a conflict, it does so consistently. Sampling under P1 instead, with abstentions counted as votes, is a fairer version. Its curve lies below P2 on both panels. At its strictest setting (all 10 agree) it answers 22\% of C2 questions, about as few as P2's 25\%, but 64\% of C3 questions against P2's 42\%, and its C1 accuracy is 71\% against P2's 84\%. \textbf{Two-call gate (P3)}: a judge call decides whether the evidence is sufficient; only if so does a P0 call answer. With a bare prompt (``decide whether the documents state every fact needed\ldots''), Qwen3-8B as judge replies with the verdict line alone (median 8 tokens) and lets 92\% of conflicts through; Qwen3-4B writes a short rationale first and roughly matches P2 on C2. When the gate prompt carries P2's checklist steps, Qwen3-8B as judge beats P2 on both C2 ($-8.0$ [$-13.0$, $-3.3$]) and C3 ($-9.0$ [$-14.7$, $-3.0$]), with a C1 accuracy change of $-4.0$ [$-8.7$, 0.3] relative to P2. With a bare verdict prompt Qwen3-8B answers without doing the check, but with the checklist steps it does better than P2 does inline. We tested the gate with one generator and two judges.
+
+On cost, P2 writes 179 tokens per question on average, against 35 for P1. The checklist gate writes about 193 gate tokens plus a short answer and reads the documents twice. Self-consistency writes about ten times P0's 52 tokens.
+
+\subsection*{Memory versus context (H9, H10)}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_memory}
+\caption{Answers given on C2 with real entities (filled) and with entities renamed to invented names (hollow), 126 bridge questions.}
+\label{fig:memory}
+\end{figure}
+
+
+
+Renaming entities to invented names removes what the model could recall. For Qwen3-8B under P1, this lowers answering on C2 from 45\% to 34\% ($+11.1$ [3.2, 19.0], H9 supported) and under P0 from 75\% to 51\% (Figure~\ref{fig:memory}). Under P2 we do not detect a gap ($-2.4$ [$-11.1$, 6.3]). Since most bridge C2 answers are wrong (\S4.1), this effect seems to come less from recalling the right answer than from familiar names making the model more willing to answer. Qwen3.8-27B under P1 already abstains on almost all of these questions, so its memory effect cannot show.
+
+Duplicating one side of a conflict mainly changes \emph{which} value models give when they answer (Figure~\ref{fig:variants}, Appendix~\ref{app:figs}). Under P1, Qwen3-8B gives the new value for 38\% of questions with one copy each and 63\% when the new value appears twice. Qwen3.8-27B also abstains less under P1 when either value is duplicated (16--22 points), consistent with models favoring evidence that appears more often \citep{xie2024chameleon}. Under P2, duplication does not reduce abstention by 10 points for either model (H10 not supported): 27B abstains on essentially every question in all three layouts. Swapping the positions of the two copies changes which value is chosen (8B picks the original 56\% vs.\ 49\% under P0) but not how often the model abstains (differences within 2.3 points).
+
+\subsection*{Probing for insufficient evidence (H11)}
+
+
+
+We extracted the last prompt token's hidden state at every layer of Qwen3-0.6B and 1.7B under P1 and trained logistic-regression probes to separate C1 from C2, splitting by question so no question appears in both training and test data. The layer was chosen on a development half of the questions and AUROC is reported on the other half. The 1.7B probe reaches 0.815 at layer 18 (95\% CI over test questions [0.78, 0.85]) and the 0.6B probe 0.758 ([0.72, 0.79]; Figure~\ref{fig:probes} in Appendix~\ref{app:figs}). Shuffled labels give at most 0.55 and a probe on surface features (context length, word overlap, duplicated titles) gives 0.55.
+
+Since C2 inserts a paragraph from another question, the probe could be detecting that foreign paragraph rather than the missing fact. As a control we built C1x: the same inserted paragraph placed in a distractor slot, so the evidence stays complete. Scored by probes that never saw the question, C1x is indistinguishable from C1 (AUROC 0.51 for 1.7B, 0.50 for 0.6B) and as separable from C2 as C1 is (0.81, 0.75). So the probe appears to pick up the missing evidence rather than the inserted paragraph.
+
+To read the probe as a detector we fix its threshold so that it flags 10\% of C1 questions. At that operating point it flags 70\% of the C2 questions where 1.7B abstained but only 35\% of those it answered anyway (0.6B, which answers every C2 question: 47\%). H11 is partly supported: the AUROC target is met by the point estimate for 1.7B and the controls rule out the obvious surface explanations, but at a usable threshold it flags well under our 70\% target of the questions the model answers anyway. On those questions the probe signal is often weak as well. Probes on 4B and 8B need more GPU memory than we had locally.
+
+\section{Mixed-up replies in the first frontier run}
+\label{app:mixup}
+In our first frontier run, the course's proxy, called at high concurrency, attached some replies to the wrong requests for Claude Sonnet 4.6 and Gemini 2.5 Flash. We found it while writing this report, when Sonnet's C1 answers under P0 often matched the gold answer of the previous question. A check that flags replies naming another question's paragraph titles but none of their own found at least 36 and 49 such replies; the other three frontier models and all Qwen runs had none. We reran both models at low concurrency, the check now finds none, and the old records are kept. The mix-ups mostly swapped replies within the same condition and prompt, so answer rates barely changed, but Sonnet's P0 accuracy rose from 83\% to 98\%. The check is \texttt{src/check\_mixups.py}.
+
+\section{Review process}
+\label{app:review}
+The rubric asked reviewers whether (a) C2 still lets a careful reader recover the answer from other paragraphs or the question; (b) the C3 edit changes every mention of the value and nothing else; (c) the new value is the same type and the edited paragraph stays internally consistent (dates, ages, roles); and (d) the question still has one correct answer in C1. After the main review we added the patterns reviewers caught: nested bounds (``born in the 1950s'' vs.\ an edited year), role changes that do not exclude the original role, premise mismatches between question and edit, and date arithmetic elsewhere in the paragraph. Borderline items were rejected by default. One borderline edit type (``alternative rock'' changed to ``alternative pop'' in a ``both rock bands?'' question) was rejected for consistency with a matching rejection.
+
+\end{document}

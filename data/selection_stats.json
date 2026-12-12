@@ -1,0 +1,13 @@
+{
+ "filter_counts": {
+  "bridge_distractor_leak": 780,
+  "ok": 4956,
+  "bridge_gold_leaks_2": 1576,
+  "not_10_paragraphs": 60,
+  "bridge_gold_leaks_0": 33
+ },
+ "pool_sizes": {
+  "bridge": 3510,
+  "comparison": 1446
+ }
+}

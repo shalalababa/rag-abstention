@@ -1,0 +1,90 @@
+{"id": "5a7e283655429965cec5eaab", "verdict": "accept", "reason": "C2 ok (no other paragraph names the tape system); C3 8-track cartridge -> Compact Cassette, single mention.", "reviewer": "claude"}
+{"id": "5abb254c5542992ccd8e7f29", "verdict": "accept", "reason": "C2 ok (Guadalcanal/Albert David mention U-505 but not its type); C3 Type IXC -> Type VIIC, single mention.", "reviewer": "claude"}
+{"id": "5ab94cf0554299743d22eade", "verdict": "reject", "reason": "Q1/C2a: remaining Ellyson Field paragraph says it was auxiliary to NAS Pensacola, Florida, so 'Pensacola' is a defensible answer and the asked community is ambiguous.", "reviewer": "claude"}
+{"id": "5ae27b535542996483e649b6", "verdict": "accept", "reason": "C2 ok (On the Radio names Guns N' Roses only); C3 Axl Rose -> Sebastian Bach, single mention.", "reviewer": "claude"}
+{"id": "5ae547f85542990ba0bbb254", "verdict": "accept", "reason": "C2 ok (no other paragraph names Act Naturally's original artist); C3 Buck Owens and the Buckaroos -> Merle Haggard and the Strangers.", "reviewer": "claude"}
+{"id": "5abbbaca55429931dba144ca", "verdict": "accept", "reason": "C2 ok (no Cattrall paragraph remains); C3 2002 Golden Globe win -> 2002 SAG ensemble award, nominations sentence still consistent.", "reviewer": "claude"}
+{"id": "5a8e07185542995085b37389", "verdict": "accept", "reason": "C2 ok (Private Music names Ringo but not his band); C3 Beatles -> the Who with all song titles swapped so no Beatles detail is left.", "reviewer": "claude"}
+{"id": "5abc9fb055429959677d6ac9", "verdict": "accept", "reason": "C2 ok (no other Dallerup paragraph); C3 Danish -> Norwegian, single mention.", "reviewer": "claude"}
+{"id": "5a8e2fe95542995085b373d0", "verdict": "reject", "reason": "C3b: Dave Cook -> David Cook is the same person (other gold paragraph is 'David \"Zeb\" Cook'), so no conflicting answer.", "reviewer": "claude"}
+{"id": "5a83d0ed5542996488c2e4e7", "verdict": "reject", "reason": "C2a: the other gold Homebrewing paragraph defines homebrewing as non-commercial brewing, which matches the question wording and makes 'homebrewer' guessable.", "reviewer": "claude"}
+{"id": "5a87bd4e5542996432c57279", "verdict": "reject", "reason": "C2a: the remaining Reverend Lovejoy paragraph names Ned Flanders, the answer.", "reviewer": "claude"}
+{"id": "5abd2eab5542992ac4f38210", "verdict": "accept", "reason": "C2 ok (Katie Landers/O'Grady do not name the suburb); C3 Erinsborough -> West Waratah, single mention.", "reviewer": "claude"}
+{"id": "5aba89365542994dbf019932", "verdict": "reject", "reason": "C3a: edited copy keeps the title [Colin Vaines] while the body says Graham King, so the old answer is still shown.", "reviewer": "claude"}
+{"id": "5ac39f7b554299218029dbe7", "verdict": "accept", "reason": "C2 ok (no other paragraph names Sinclair Oil's founder); C3 Harry F. Sinclair -> James E. Sinclair.", "reviewer": "claude"}
+{"id": "5adf29f05542993344016c09", "verdict": "accept", "reason": "C2 ok (Ibanez/Cimar not linked to Heart); C3 Kramer -> Hamer in both mentions.", "reviewer": "claude"}
+{"id": "5ae28c0a554299495565daaa", "verdict": "accept", "reason": "C2 ok (no Colorado River length elsewhere); C3 1450 mi -> 1540 mi, single mention.", "reviewer": "claude"}
+{"id": "5a7c80ab55429907fabeefa3", "verdict": "accept", "reason": "C2 ok (Carlsberg paragraph names Grimbergen but not the order; Achel is Trappist); C3 Norbertine -> Benedictine.", "reviewer": "claude"}
+{"id": "5a873ec75542996432c57244", "verdict": "accept", "reason": "C2 ok (no Devils Tower elevation elsewhere); C3 summit 5,112 ft -> 5,267 ft, other heights consistent.", "reviewer": "claude"}
+{"id": "5ac2cfab554299657fa29079", "verdict": "accept", "reason": "C2 ok (other Henry James books, none is Turn of the Screw); C3 all three 1898 mentions -> 1897.", "reviewer": "claude"}
+{"id": "5a84873e5542997175ce1eec", "verdict": "accept", "reason": "C2 ok (no US Open edition number elsewhere); C3 137th -> 138th.", "reviewer": "claude"}
+{"id": "5a7e04b05542995f4f40238a", "verdict": "accept", "reason": "C2 ok (no sponsor named elsewhere); C3 Vanarama -> Skrill, single mention.", "reviewer": "claude"}
+{"id": "5ac3b8b8554299741d48a301", "verdict": "accept", "reason": "C2 ok (Duane Davis paragraph lists no Costner film); C3 Field of Dreams role -> Bull Durham role.", "reviewer": "claude"}
+{"id": "5a836d8a554299123d8c2113", "verdict": "accept", "reason": "C2 ok (Bonaduce paragraph names the show, not its star); C3 Bonnie Franklin -> Valerie Harper.", "reviewer": "claude"}
+{"id": "5ae3fec55542995dadf242a4", "verdict": "accept", "reason": "C2 ok (no Phil Silvers paragraph remains); C3 King of Chutzpah -> King of Comedy.", "reviewer": "claude"}
+{"id": "5ae0d85d5542990adbacf67e", "verdict": "reject", "reason": "Q1: gold answer 'represented District 65' is garbled (includes the verb), and the new answer copies the same form.", "reviewer": "claude"}
+{"id": "5ab2e3a15542992953946893", "verdict": "accept", "reason": "C2 ok (no other paragraph gives Bradley's state); C3 New Jersey -> New York.", "reviewer": "claude"}
+{"id": "5a7a47be5542994f819ef1b2", "verdict": "accept", "reason": "C2 ok (Geoana paragraph names Bucharest but not its river); C3 Dambovita -> Colentina.", "reviewer": "claude"}
+{"id": "5a78d9c455429970f5fffda7", "verdict": "accept", "reason": "C2 ok (no other paragraph names the Fort Pillow commander); C3 Forrest -> Stephen D. Lee.", "reviewer": "claude"}
+{"id": "5ab5d4eb5542992aa134a3aa", "verdict": "accept", "reason": "C2 ok (Paulo Thiago's 13 films is a distractor, not Spike Lee); C3 over 35 -> over 40 films.", "reviewer": "claude"}
+{"id": "5a83411655429966c78a6b5d", "verdict": "accept", "reason": "C2 ok (no Superstore creator elsewhere); C3 Justin Spitzer -> Greg Daniels.", "reviewer": "claude"}
+{"id": "5abd1b5e55429933744ab728", "verdict": "accept", "reason": "C2 ok (other villages' populations only); C3 4,972 -> 5,163.", "reviewer": "claude"}
+{"id": "5a8b71915542995d1e6f1393", "verdict": "reject", "reason": "C3d (and C3a): the Iynx paragraph is rewritten almost entirely into a Syrinx paragraph while keeping the title [Iynx].", "reviewer": "claude"}
+{"id": "5a8ff83c55429916514e73f3", "verdict": "accept", "reason": "C2 ok (Forever Fever/Urban Cowboy do not name the character); C3 Tony Manero -> Danny Zuko with all 'Tony' mentions changed.", "reviewer": "claude"}
+{"id": "5adcba885542994ed6169bd9", "verdict": "accept", "reason": "C2 ok (no other paragraph gives the original band name); C3 My Backyard -> The Wild Cats.", "reviewer": "claude"}
+{"id": "5ae152a65542990adbacf74f", "verdict": "accept", "reason": "C2 ok (series/film paragraphs give no novel date); C3 September 18, 2010 -> October 12, 2010 (film's 2015 date left as is).", "reviewer": "claude"}
+{"id": "5a7776b955429967ab10519e", "verdict": "reject", "reason": "Q1/C3d: the 2004 film had several producers so 'produced by whom' has many right answers; C3 also rewrites the whole paragraph into Barry Navidi under the title [Julia Verdin].", "reviewer": "claude"}
+{"id": "5a7e72dd55429949594199bf", "verdict": "reject", "reason": "Q1: prominent expedition members came from several tribes (Walla Walla, Spokane, Cayuse), so 'the tribe' and its reservation size are not unique.", "reviewer": "claude"}
+{"id": "5abb2a5f5542996cc5e49fca", "verdict": "reject", "reason": "C2a: the remaining Ansonia paragraph describes a hotel on the Upper West Side matching the question, so the answer is guessable without the bathhouse paragraph.", "reviewer": "claude"}
+{"id": "5ae690b055429908198fa622", "verdict": "accept", "reason": "C2 ok (Jamell Anderson paragraph names only Cheshire Phoenix); C3 Ellesmere Port -> Warrington in both mentions.", "reviewer": "claude"}
+{"id": "5a7b1a4a55429927d897bf3b", "verdict": "reject", "reason": "C3b: 'Canada's first train robbery' -> 'British Columbia's first train robbery' is compatible with the old answer, not a real conflict.", "reviewer": "claude"}
+{"id": "5ab94cca554299753720f7dd", "verdict": "accept", "reason": "C2 ok (Angelspit paragraph gives no formation year); C3 2006 -> 2007, album years still consistent.", "reviewer": "claude"}
+{"id": "5a888b8e5542997e5c09a60a", "verdict": "reject", "reason": "C2a: remaining Cardinal Hayes paragraph places a CHSAA member school in the Bronx, New York City, giving part of the answer.", "reviewer": "claude"}
+{"id": "5ac3def75542997ea680c95f", "verdict": "reject", "reason": "C3a: Spotify edit leaves the Apple product launch and Tim Cook marketing line, which still point to iTunes.", "reviewer": "claude"}
+{"id": "5ab3b50055429969a97a818c", "verdict": "accept", "reason": "C2 ok (no other paragraph gives the shipyard's river); C3 Elizabeth River -> James River.", "reviewer": "claude"}
+{"id": "5a81b43d5542995ce29dcc39", "verdict": "reject", "reason": "C3b: 'retirement planning' is itself an aging issue for an AARP magazine, so the new answer overlaps the old rather than conflicting cleanly.", "reviewer": "claude"}
+{"id": "5a7c4a6455429907fabeef53", "verdict": "accept", "reason": "C2 ok (no other Caliguire paragraph); C3 Pittsburgh Steelers/University of Pittsburgh/McKees Rocks -> Chicago equivalents, all mentions changed.", "reviewer": "claude"}
+{"id": "5abd4fe05542993062266c4e", "verdict": "accept", "reason": "C2 ok (Faline paragraph names Salten but not his nationality); C3 Austrian -> German.", "reviewer": "claude"}
+{"id": "5ac2782d55429963665199cc", "verdict": "accept", "reason": "C2 ok (Stulginskis paragraph gives only 1926 coup, no exact dates); C3 7 June-17 December 1926 -> 8 June-18 December 1926.", "reviewer": "claude"}
+{"id": "5ac23f9555429951e9e684db", "verdict": "accept", "reason": "C2 ok (no other Kentucky Jones paragraph); C3 Seldom Jackson -> Hiram Jackson.", "reviewer": "claude"}
+{"id": "5ac2943a55429921a00aafce", "verdict": "accept", "reason": "C2 ok (Yu Rongguang paragraph names Musa but not its director); C3 Kim Sung-su -> Kang Je-gyu.", "reviewer": "claude"}
+{"id": "5ab414295542996a3a969f1d", "verdict": "reject", "reason": "C2a: remaining Brian Ralston paragraph says Brandon Routh starred in a film, so 'acting career' is guessable (and a Brandon James Keener actor-in-LA distractor adds the same cue).", "reviewer": "claude"}
+{"id": "5ab467975542991751b4d75f", "verdict": "accept", "reason": "C2 ok (other Madcon song paragraphs give no formation year); C3 1992 -> 1993.", "reviewer": "claude"}
+{"id": "5a8e06785542995085b37383", "verdict": "accept", "reason": "C2 ok (no T. Rex formation year elsewhere); C3 1967 -> 1968, later dates consistent.", "reviewer": "claude"}
+{"id": "5ab7bae95542993667793ff4", "verdict": "accept", "reason": "C2 ok (no other paragraph names the 1994 opponent); C3 Knowsley United Women -> Arsenal Ladies in both mentions.", "reviewer": "claude"}
+{"id": "5a7912f655429974737f796c", "verdict": "accept", "reason": "C2 ok (no Hackman birthday elsewhere); C3 January 30, 1930 -> February 1, 1930.", "reviewer": "claude"}
+{"id": "5adf3e355542993a75d26440", "verdict": "accept", "reason": "C2 ok (no bridge length elsewhere); C3 nearly 8 km -> nearly 9 km.", "reviewer": "claude"}
+{"id": "5a7a05485542990783324def", "verdict": "accept", "reason": "C2 ok (no other paragraph names the song); C3 Na Na -> Hero, now credited to both films but reads consistently.", "reviewer": "claude"}
+{"id": "5a810006554299260e20a1f6", "verdict": "accept", "reason": "C2 ok (Mandalorian/Daniel Logan paragraphs do not name Jango); C3 Jango Fett -> Dengar.", "reviewer": "claude"}
+{"id": "5ae4c8f35542990ba0bbb130", "verdict": "accept", "reason": "C2 ok (no other paragraph names the concept); C3 celebrity criminal -> trial by media.", "reviewer": "claude"}
+{"id": "5a8e39475542995085b373f1", "verdict": "accept", "reason": "C2 ok (no other first-appearance date); C3 13 October 1958 -> 25 December 1958.", "reviewer": "claude"}
+{"id": "5add1d575542992c1e3a2540", "verdict": "reject", "reason": "C3b: Prussian -> German is not a clean conflict since Bismarck was both, and 'German Empire under German leadership' reads oddly.", "reviewer": "claude"}
+{"id": "5ab736a65542992aa3b8c7db", "verdict": "accept", "reason": "C2 ok (song paragraph gives no label); C3 Virgin -> MCA.", "reviewer": "claude"}
+{"id": "5ac23f5255429951e9e684d8", "verdict": "accept", "reason": "C2 ok (no other paragraph names Lizzie's director); C3 Craig William Macneill -> Karyn Kusama.", "reviewer": "claude"}
+{"id": "5a86d7825542996432c571ec", "verdict": "accept", "reason": "C2 ok (other members' birth years only); C3 1983 -> 1984.", "reviewer": "claude"}
+{"id": "5ae56a3f5542992663a4f1f4", "verdict": "reject", "reason": "C3b: 'dwarf chimpanzee' was already one of the bonobo's former names in the original, so the new answer does not conflict with it.", "reviewer": "claude"}
+{"id": "5a74e6e855429974ef308c8e", "verdict": "reject", "reason": "C3a: edited copy keeps the title [IPod+HP] while renaming the player to iPod Classic, which is also the other gold entity.", "reviewer": "claude"}
+{"id": "5adbfc945542996e68525296", "verdict": "accept", "reason": "C2 ok (other '2nd wife' paragraphs are unrelated); C3 c. 1430 -> c. 1431.", "reviewer": "claude"}
+{"id": "5add98985542990dbb2f7e82", "verdict": "reject", "reason": "Q1: several distractors describe men who published individualist anarchist journals (Libertad, Gravelle), so the question has no unique referent.", "reviewer": "claude"}
+{"id": "5a90cb205542995651fb51fe", "verdict": "accept", "reason": "C2 ok (other maternal-grandfather paragraphs unrelated); C3 Thored -> Oslac.", "reviewer": "claude"}
+{"id": "5aba7d7d554299232ef4a303", "verdict": "reject", "reason": "C3d: the Juan Trippe paragraph is rewritten almost entirely from aviation to shipping.", "reviewer": "claude"}
+{"id": "5ab5d9af554299494045f07e", "verdict": "reject", "reason": "Q1: Vanessa Block also co-produced, so the gold 'Mitchell Block and Michael Sarnoski' is an incomplete answer to who Tisch worked with.", "reviewer": "claude"}
+{"id": "5a907bf05542995651fb5164", "verdict": "accept", "reason": "C2 ok (Silver Meteor/station paragraphs give no route length); C3 1522 -> 1389 mi.", "reviewer": "claude"}
+{"id": "5ab8179f5542990e739ec817", "verdict": "accept", "reason": "C2 ok (other Tom Vaughan films have different writers); C3 Dana Fox -> Aline Brosh McKenna.", "reviewer": "claude"}
+{"id": "5ab7f97a5542991d322237ef", "verdict": "reject", "reason": "C3b: super-regional shopping mall -> outlet shopping mall leaves 'shopping mall' unchanged, and 'What is Opry Mills?' is open-ended.", "reviewer": "claude"}
+{"id": "5a7e052d5542995f4f40238e", "verdict": "reject", "reason": "C3b: 'citation impact score' is a generic description that the Hirsch index itself fits, so the conflict is not clean.", "reviewer": "claude"}
+{"id": "5ade157e55429939a52fe802", "verdict": "reject", "reason": "C3b/C3a: 'Bohemian Kingdom' is just a rewording of Kingdom of Bohemia, and the kept Czech 'Ceske kralovstvi' still means Czech Kingdom.", "reviewer": "claude"}
+{"id": "5a8cd6de55429941ae14df07", "verdict": "accept", "reason": "C2 ok (Grey Will Fade/NZCA Lines give no Ash formation year); C3 1992 -> 1991.", "reviewer": "claude"}
+{"id": "5ac0e0e25542997d64295a6f", "verdict": "accept", "reason": "C2 ok (Bunsha paragraph names Frontline but not its publisher); C3 The Hindu Group -> Outlook Group.", "reviewer": "claude"}
+{"id": "5a8cfa2e554299585d9e378b", "verdict": "accept", "reason": "C2 ok (other cast birth years differ from 1965); C3 footballer clause -> professional boxer, club names removed, reads naturally.", "reviewer": "claude"}
+{"id": "5add23e45542992ae4cec4a1", "verdict": "reject", "reason": "C3b/C2b: 'Arthur William Bell III' is Art Bell's own full name from the other gold paragraph, which also already names him as the Coast to Coast AM host.", "reviewer": "claude"}
+{"id": "5a74b4dc55429979e2882a00", "verdict": "reject", "reason": "Q1: question wording is garbled ('solo album named two disc compilation album'), and the Joe Walsh edit is not tied to any lead-guitarist hop.", "reviewer": "claude"}
+{"id": "5ae1e80b5542997f29b3c197", "verdict": "accept", "reason": "C2 ok (Progress M-18M mentions ISS but not its launch year); C3 1998 -> 2000.", "reviewer": "claude"}
+{"id": "5ab87b2955429934fafe6df4", "verdict": "reject", "reason": "Q1/C3: film was co-written by Subha, and the new answer Mani Ratnam is also the writer of the Roja distractor that fits the question, confounding the conflict.", "reviewer": "claude"}
+{"id": "5adeab4555429975fa854f5f", "verdict": "accept", "reason": "C2 ok (other villages' populations only); C3 2001 population 4,530 -> 4,430, 2011 figure unchanged.", "reviewer": "claude"}
+{"id": "5ab502ae5542991779162d4c", "verdict": "reject", "reason": "C3b: 'Deputy President of the Supreme Court' is still a Supreme Court judge, so it does not contradict the old answer.", "reviewer": "claude"}
+{"id": "5ae54b4f5542990ba0bbb261", "verdict": "reject", "reason": "C3b: neuro-orthopaedic -> orthopaedic is a broader form of the same specialty, not a clean conflict.", "reviewer": "claude"}
+{"id": "5ae00de055429906c02daab5", "verdict": "accept", "reason": "C2 ok (Morgan Paull paragraph names Blade Runner only); C3 novel and author -> Stand on Zanzibar by John Brunner, both 1968.", "reviewer": "claude"}
+{"id": "5a745a6055429974ef308be4", "verdict": "reject", "reason": "C2b: the distractor 'Something Wicked This Way Comes (novel)' dates the work to 1962, so the comparison with 1908 is still answerable.", "reviewer": "claude"}
+{"id": "5a7d2c8d5542995ed0d16624", "verdict": "accept", "reason": "C2b ok (no Liz Fraser birth date elsewhere; swimmer Elizabeth Fraser is a different person); C3 1963 -> 1943 flips the order.", "reviewer": "claude"}
+{"id": "5ae0f3b955429920d523424e", "verdict": "reject", "reason": "C2a: the Morris Schappes distractor calls Jewish Currents a 'radical magazine', so the yes answer remains; C3 'journal' vs 'magazine' is also a weak conflict.", "reviewer": "claude"}

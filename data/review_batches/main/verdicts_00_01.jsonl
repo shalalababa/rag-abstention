@@ -1,0 +1,90 @@
+{"id": "5add3acb5542990dbb2f7ddc", "verdict": "accept", "reason": "C2 ok, no other paragraph names Owens; C3 Owens/Judas Priest/Halford -> DeCarlo/Boston/Delp, consistent.", "reviewer": "claude"}
+{"id": "5a7a0e745542990783324e1d", "verdict": "accept", "reason": "C2 ok, Spencer's death date stated nowhere else; C3 31 October 1783 -> 15 March 1784, single mention.", "reviewer": "claude"}
+{"id": "5a7bc42e554299294a54aabe", "verdict": "accept", "reason": "C2 ok, no other paragraph gives Sinise's nomination; C3 Academy Award -> Tony Award, single mention.", "reviewer": "claude"}
+{"id": "5a8d9e0f554299441c6ba015", "verdict": "reject", "reason": "C3a: copy keeps the title 'Vaisakhi List' (the old answer) and renames the film to 'Lock', which collides with the separate Lock (film) distractor.", "reviewer": "claude"}
+{"id": "5ae36ee05542992f92d822c4", "verdict": "accept", "reason": "C2 ok, no other paragraph covers the 2018 Maryland election; C3 November 6 -> November 7, 2018.", "reviewer": "claude"}
+{"id": "5ae4d8475542993aec5ec0e0", "verdict": "reject", "reason": "C2a/Q1: remaining Domingo repertoire paragraph says 'Verdi baritone roles' right next to the Macbeth debut, and Otello/Enchanted Island give other Shakespeare-opera answers.", "reviewer": "claude"}
+{"id": "5ae31ca155429928c4239608", "verdict": "accept", "reason": "C2 ok, no other sales figure for Narnia; C3 100 million -> 120 million.", "reviewer": "claude"}
+{"id": "5a7b89a3554299294a54a9e3", "verdict": "accept", "reason": "C2 ok; C3 25 million -> 30 million, 11 million Infinite figure does not imply the total.", "reviewer": "claude"}
+{"id": "5ae138d855429920d523432d", "verdict": "accept", "reason": "C2 ok, Jim Carrey named nowhere else; C3 Jim Carrey -> Adam Sandler, single mention.", "reviewer": "claude"}
+{"id": "5abf931f5542990832d3a158", "verdict": "accept", "reason": "C2 ok, only the 2002 novel date remains; C3 2005 -> 2006.", "reviewer": "claude"}
+{"id": "5a85441f5542997175ce1faa", "verdict": "accept", "reason": "C2 ok, ostrich range stated nowhere else; C3 Africa -> Asia with Somali -> Arabian ostrich so no leftover hints Africa.", "reviewer": "claude"}
+{"id": "5ae5e0a6554299546bf82fa9", "verdict": "accept", "reason": "C2 ok; C3 both 1922 mentions -> 1923.", "reviewer": "claude"}
+{"id": "5ae10df355429920d52342ac", "verdict": "accept", "reason": "C2 ok; C3 Warrnambool -> Melbourne, Victoria, single mention.", "reviewer": "claude"}
+{"id": "5ae618325542996de7b71b56", "verdict": "accept", "reason": "C2 ok, Duke of Westminster replacement gives no worth figure; C3 US$13 billion -> US$12 billion.", "reviewer": "claude"}
+{"id": "5a804e845542992bc0c4a6e9", "verdict": "accept", "reason": "C2 ok; C3 Betty Cohen -> Ted Turner, single mention.", "reviewer": "claude"}
+{"id": "5ae5b301554299546bf82f2d", "verdict": "reject", "reason": "Q1/C2a: the remaining Angiotensin paragraph says aldosterone is released from the adrenal cortex, an equally valid answer, and zona fasciculata is still in the adrenal cortex.", "reviewer": "claude"}
+{"id": "5add4fd15542992200553a98", "verdict": "accept", "reason": "C2 ok, 'Physical' named nowhere else; C3 Physical -> You're the One That I Want, single mention.", "reviewer": "claude"}
+{"id": "5abc17555542993a06baf858", "verdict": "accept", "reason": "C2 ok, William Finn named nowhere else; C3 -> Stephen Sondheim.", "reviewer": "claude"}
+{"id": "5a7eb9f355429934daa2fc53", "verdict": "accept", "reason": "C2 ok, Pass Christian's county stated nowhere else; C3 Harrison -> Hancock County.", "reviewer": "claude"}
+{"id": "5a88a1bb5542997e5c09a64c", "verdict": "accept", "reason": "C2 ok; C3 Christopher Nolan -> David S. Goyer in all three spots, consistent with Batman Begins line.", "reviewer": "claude"}
+{"id": "5ae127c9554299422ee99612", "verdict": "accept", "reason": "C2 ok; C3 both Nelson County mentions -> Bullitt County.", "reviewer": "claude"}
+{"id": "5ac313145542995ef918c0ed", "verdict": "accept", "reason": "C2 ok; C3 Benoit Jacquot -> Francois Ozon, single mention.", "reviewer": "claude"}
+{"id": "5ab808ea5542991d3222380e", "verdict": "accept", "reason": "C2 ok, Kauffman paragraphs give only Kauffman capacity; C3 76,416 -> 75,416.", "reviewer": "claude"}
+{"id": "5a823b355542990a1d231f6e", "verdict": "accept", "reason": "C2 ok; C3 both 1930 mentions -> 1931.", "reviewer": "claude"}
+{"id": "5a7c988755429935c91b524d", "verdict": "reject", "reason": "Q1: 'author of what novel?' has several right answers for Fielding (Tom Jones, Joseph Andrews); the new answer is also true.", "reviewer": "claude"}
+{"id": "5ae26c435542994d89d5b420", "verdict": "accept", "reason": "C2 ok; C3 1825 -> 1826 birth year.", "reviewer": "claude"}
+{"id": "5a905d085542995651fb5147", "verdict": "accept", "reason": "C2 ok, no other paragraph counts Hercules variants; C3 Over forty -> More than seventy.", "reviewer": "claude"}
+{"id": "5adfa3da554299025d62a317", "verdict": "accept", "reason": "C2 ok; C3 23 -> 24 November 1946.", "reviewer": "claude"}
+{"id": "5a8c7623554299653c1aa07a", "verdict": "accept", "reason": "C2 ok, LEED year stated nowhere else; C3 2012 -> 2013.", "reviewer": "claude"}
+{"id": "5a7fa2ad5542994857a76792", "verdict": "reject", "reason": "Q1: garbled question and gold is only the subtitle of the book 'The Golden Ratio: The Story of Phi...'.", "reviewer": "claude"}
+{"id": "5ab4071955429976abd1bd38", "verdict": "reject", "reason": "Q1: 'the actor in The Skull' is ambiguous; the film lists Cushing, Lee and several others.", "reviewer": "claude"}
+{"id": "5a80752b5542992bc0c4a720", "verdict": "accept", "reason": "C2 ok, no other paragraph gives the episode's air date; C3 May 21 -> May 14, 2000.", "reviewer": "claude"}
+{"id": "5ae365205542990afbd1e12d", "verdict": "accept", "reason": "C2 ok, Groening named nowhere else; C3 creator -> David X. Cohen with Cohen -> Ken Keeler, consistent.", "reviewer": "claude"}
+{"id": "5ae68fcb5542992ae0d1635b", "verdict": "accept", "reason": "C2 ok; C3 Bay Ridge, Brooklyn -> Albany, New York.", "reviewer": "claude"}
+{"id": "5ae73d415542991e8301cc2b", "verdict": "accept", "reason": "C2 ok, co-writers named nowhere else; C3 Max Martin and Shellback -> Jack Antonoff and Ryan Tedder.", "reviewer": "claude"}
+{"id": "5ae143ed55429920d5234360", "verdict": "accept", "reason": "C2 ok; C3 1755 -> 1756.", "reviewer": "claude"}
+{"id": "5ae80d25554299540e5a5709", "verdict": "accept", "reason": "C2 ok, Candy named nowhere else; C3 John Candy/Candy's -> Chris Farley/Farley's.", "reviewer": "claude"}
+{"id": "5ae47cab5542996836b02cb9", "verdict": "accept", "reason": "C2 ok; C3 La Liga clause -> Segunda Division relegated in 2021, short and consistent.", "reviewer": "claude"}
+{"id": "5ac2ffbd554299677310267b", "verdict": "accept", "reason": "C2 ok, Workaholics role named nowhere else; C3 Jillian Belk -> Jillian Blake.", "reviewer": "claude"}
+{"id": "5add7c455542990dbb2f7e5f", "verdict": "reject", "reason": "C3b: 'coat lengths' -> 'coat types' is essentially the same answer, so no real conflict.", "reviewer": "claude"}
+{"id": "5ac31129554299741d48a1a2", "verdict": "accept", "reason": "C2 ok, Baileyville population stated nowhere else; C3 1,521 -> 1,614.", "reviewer": "claude"}
+{"id": "5ae5b81d5542990ba0bbb2c2", "verdict": "reject", "reason": "C3b: 'Nate Robinson' -> 'Nathaniel Cornelius Robinson' is the same person, so no conflict; C2 also weak since Robinson's own paragraph matches the birth date.", "reviewer": "claude"}
+{"id": "5a836a2d554299334474600f", "verdict": "accept", "reason": "C2 ok, hand injury mentioned nowhere else; C3 a hand injury -> stage fright.", "reviewer": "claude"}
+{"id": "5a8a367a55429930ff3c0d03", "verdict": "accept", "reason": "C2 ok; C3 Atlanta, Georgia -> New York, New York.", "reviewer": "claude"}
+{"id": "5a7d158155429909bec76947", "verdict": "accept", "reason": "C2 ok; C3 1916 -> 1917.", "reviewer": "claude"}
+{"id": "5abbd3b4554299642a094b4f", "verdict": "accept", "reason": "C2 ok, Tornow's dog named nowhere else; C3 dachshund -> poodle.", "reviewer": "claude"}
+{"id": "5a8f6b7c5542992414482abc", "verdict": "accept", "reason": "C2 ok, Primettes named nowhere else; C3 -> The Debutantes.", "reviewer": "claude"}
+{"id": "5abae1725542996cc5e49ece", "verdict": "reject", "reason": "C3d: copy rewrites most of the paragraph (language, speakers, countries, creoles, speaker counts); question also garbled.", "reviewer": "claude"}
+{"id": "5ab3952e5542992ade7c6de8", "verdict": "accept", "reason": "C2 ok, no remaining paragraph names the weekday; C3 Sunday -> Monday.", "reviewer": "claude"}
+{"id": "5ae0ab7755429945ae959407", "verdict": "accept", "reason": "C2 ok; C3 1978 -> 1979.", "reviewer": "claude"}
+{"id": "5ab5cb4f554299637185c616", "verdict": "accept", "reason": "C2 ok, Tool's city stated nowhere else; C3 Los Angeles -> Sacramento.", "reviewer": "claude"}
+{"id": "5ae150ab55429901ffe4ae53", "verdict": "accept", "reason": "C2 ok, A350 seating stated nowhere else; C3 280 to 366 -> 300 to 410.", "reviewer": "claude"}
+{"id": "5ae0fb8855429920d523425b", "verdict": "accept", "reason": "C2 ok; C3 Greater Accra -> Volta Region with district changed to match.", "reviewer": "claude"}
+{"id": "5ab8854555429934fafe6e0c", "verdict": "reject", "reason": "C3b: 'drawings' -> 'sketches' is a near synonym, not a real conflicting answer.", "reviewer": "claude"}
+{"id": "5a8319b255429940e5e1a960", "verdict": "reject", "reason": "C3c/C3d: new composer is Alf Clausen, the bridge entity, so the copy says Clausen composed and later re-arranged it; a hop error and the conflict look the same.", "reviewer": "claude"}
+{"id": "5a88cc8f55429938390d3fc5", "verdict": "accept", "reason": "C2 ok, Spacek named nowhere else; C3 Sissy Spacek -> Diane Keaton, award clause softened.", "reviewer": "claude"}
+{"id": "5ab2a186554299295394677b", "verdict": "accept", "reason": "C2 ok; C3 2009 -> 2010.", "reviewer": "claude"}
+{"id": "5abb03325542992ccd8e7eae", "verdict": "accept", "reason": "C2 ok, on-sale day stated nowhere else; C3 Tuesday -> Wednesday.", "reviewer": "claude"}
+{"id": "5add56ad5542992200553abf", "verdict": "accept", "reason": "C2 ok, Beau Rivage named nowhere else; C3 -> IP Casino Resort Spa in Biloxi.", "reviewer": "claude"}
+{"id": "5a81a84e5542990a1d231e4e", "verdict": "accept", "reason": "C2 ok, Violeta Rivas paragraph gives no birth year; C3 1942 -> 1943.", "reviewer": "claude"}
+{"id": "5aba5ea955429939ce03dca5", "verdict": "accept", "reason": "C2 ok; C3 Chronicles of Barsetshire -> Palliser novels with matching description.", "reviewer": "claude"}
+{"id": "5a7f79155542995d8a8dde86", "verdict": "accept", "reason": "C2 ok, Centralia paragraph does not give the area; C3 Little Dixie -> Platte Purchase.", "reviewer": "claude"}
+{"id": "5a7c78c955429935c91b51d2", "verdict": "accept", "reason": "C2 ok; C3 631,486 -> 675,218, consistent with 2011 figure.", "reviewer": "claude"}
+{"id": "5a7fc21455429969796c1b4b", "verdict": "accept", "reason": "C2 ok; C3 Stephen Mangan -> David Morrissey.", "reviewer": "claude"}
+{"id": "5a89fea655429970aeb701eb", "verdict": "reject", "reason": "C3d: copy now lists 'Repo Man' twice (as the 1983 hit and again in the also-known-for list), which reads unnaturally.", "reviewer": "claude"}
+{"id": "5ac131575542994d76dccdb6", "verdict": "reject", "reason": "Q1: the Bidone d'Oro had a recipient every year 2003-2012, so 'who was the recipient' has many right answers.", "reviewer": "claude"}
+{"id": "5ae361d15542990afbd1e126", "verdict": "accept", "reason": "C2 ok; C3 Lipshitz -> Levine.", "reviewer": "claude"}
+{"id": "5a8f0986554299458435d535", "verdict": "accept", "reason": "C2 ok, no remaining paragraph names Laban Movement Analysis; C3 -> Movement Pattern Analysis.", "reviewer": "claude"}
+{"id": "5ab659e355429954757d324e", "verdict": "reject", "reason": "Q1: the play has two playwrights (Abbott and Holm), so 'a playwright born in which year' is ambiguous.", "reviewer": "claude"}
+{"id": "5abaa8b355429901930fa87f", "verdict": "accept", "reason": "C2 ok, Surrey's regional district stated nowhere else; C3 Metro Vancouver -> Fraser Valley.", "reviewer": "claude"}
+{"id": "5adf37a95542995ec70e8f97", "verdict": "accept", "reason": "C2 ok; C3 1838 -> 1844, consistent with 1854 renaming.", "reviewer": "claude"}
+{"id": "5a9087ac5542990a98493668", "verdict": "accept", "reason": "C2 ok; C3 over sixty -> over seventy films.", "reviewer": "claude"}
+{"id": "5a735bae55429901807dafef", "verdict": "reject", "reason": "C2a: the remaining Mudan incident and 1874 invasion paragraphs both name the Ryukyuan sailors; C3 edit is also a broad rewrite.", "reviewer": "claude"}
+{"id": "5a85e2775542994775f60680", "verdict": "accept", "reason": "C2 ok, Kim Bauer named nowhere else; C3 -> Chloe O'Brian.", "reviewer": "claude"}
+{"id": "5ab2b6fb5542992953946848", "verdict": "accept", "reason": "C2 ok; C3 indoor ski slope -> indoor snowboard park in all three mentions.", "reviewer": "claude"}
+{"id": "5ae7b001554299540e5a5645", "verdict": "accept", "reason": "C2 ok; C3 most awarded female act -> best-selling female R&B artist.", "reviewer": "claude"}
+{"id": "5ae686535542996d980e7bdc", "verdict": "accept", "reason": "C2 ok, Ringo Starr named nowhere else; C3 -> Paul McCartney.", "reviewer": "claude"}
+{"id": "5abdb5b455429965af743dfa", "verdict": "accept", "reason": "C2 ok, Sun Woong named nowhere else; C3 -> Yeo Jin-goo.", "reviewer": "claude"}
+{"id": "5ae5a0765542992663a4f1fb", "verdict": "accept", "reason": "C2 ok; C3 1926 -> 1925 in both mentions, consistent.", "reviewer": "claude"}
+{"id": "5ab98e2b5542996be202054e", "verdict": "accept", "reason": "C2 ok; C3 1887 -> 1888.", "reviewer": "claude"}
+{"id": "5ac4da3b554299076e296e17", "verdict": "accept", "reason": "C2 ok; C3 129,007 -> 128,640 with 3.2% -> 2.9%, arithmetic consistent.", "reviewer": "claude"}
+{"id": "5a808cbd5542996402f6a54b", "verdict": "accept", "reason": "C2 ok, no remaining paragraph names his job; C3 getaway driver -> courier.", "reviewer": "claude"}
+{"id": "5a8f5bb45542992414482a77", "verdict": "accept", "reason": "C2 ok; C3 four and a half million -> five million.", "reviewer": "claude"}
+{"id": "5ae40d405542996836b02c28", "verdict": "accept", "reason": "C2 ok; C3 North Ave/First Ave -> Lake Street and Mannheim Road.", "reviewer": "claude"}
+{"id": "5abdd30c5542991f66106052", "verdict": "accept", "reason": "C2 ok, song's genre stated nowhere else; C3 dream pop -> synth-pop influence.", "reviewer": "claude"}
+{"id": "5a81a2055542990a1d231e2d", "verdict": "accept", "reason": "C2 ok; C3 father of Odysseus/Odyssey -> father of Achilles/Iliad, consistent.", "reviewer": "claude"}
+{"id": "5adcbc645542994d58a2f6b6", "verdict": "accept", "reason": "C2 ok; C3 1933 -> 1934.", "reviewer": "claude"}
+{"id": "5ab57fc4554299488d4d99c0", "verdict": "accept", "reason": "C2 ok; C3 Finnmark -> Troms county.", "reviewer": "claude"}
+{"id": "5a8b1a925542997f31a41c6e", "verdict": "accept", "reason": "C2 ok, Cymbeline named nowhere else; C3 both mentions -> The Changeling.", "reviewer": "claude"}
+{"id": "5ab9d02155429970cfb8ebb0", "verdict": "accept", "reason": "C2 ok, Subway named nowhere else; C3 all three Subway mentions -> Quiznos.", "reviewer": "claude"}

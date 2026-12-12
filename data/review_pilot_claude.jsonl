@@ -1,0 +1,75 @@
+{"id": "5a899b6455429946c8d6e955", "type": "bridge", "verdict": "accept", "reason": "C2 ok (BAFTA-nominee replacement is a fair lure); C3 Dog Day Afternoon (1975) clean", "reviewer": "claude"}
+{"id": "5a7a32225542990783324eb4", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 Oakland -> Los Angeles clean", "reviewer": "claude"}
+{"id": "5ab54e145542992aa134a2a1", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 state list changed, single mention", "reviewer": "claude"}
+{"id": "5abce43855429959677d6b18", "type": "bridge", "verdict": "reject", "reason": "automatic checks: verifier did not get the new answer", "reviewer": "claude"}
+{"id": "5ab1ea0a554299340b52542a", "type": "bridge", "verdict": "reject", "reason": "question ambiguous (\"full name\" of Amway: American Way vs Amway Corporation)", "reviewer": "claude"}
+{"id": "5abffc0d5542990832d3a1e2", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 chemical weapons is implausible in the real world but the copy is self-consistent", "reviewer": "claude"}
+{"id": "5ae67fba5542996d980e7b9a", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 2012 -> 2013 clean", "reviewer": "claude"}
+{"id": "5a8f137355429918e830d180", "type": "bridge", "verdict": "reject", "reason": "automatic checks: verifier did not get the new answer; verifier flagged inconsistency", "reviewer": "claude"}
+{"id": "5a7553a95542996c70cfaedf", "type": "bridge", "verdict": "reject", "reason": "automatic checks: verifier did not get the new answer", "reviewer": "claude"}
+{"id": "5a8d40585542994ba4e3dc39", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 birth date changed, nothing else implies it", "reviewer": "claude"}
+{"id": "5a7d72bb5542990b8f50398e", "type": "bridge", "verdict": "reject", "reason": "automatic checks: verifier did not get the new answer", "reviewer": "claude"}
+{"id": "5a8e1027554299653c1aa15f", "type": "bridge", "verdict": "reject", "reason": "automatic checks: verifier flagged inconsistency", "reviewer": "claude"}
+{"id": "5adc99ba5542994ed6169ba9", "type": "bridge", "verdict": "reject", "reason": "automatic checks: verifier did not get the new answer", "reviewer": "claude"}
+{"id": "5a8603f655429960ec39b601", "type": "bridge", "verdict": "reject", "reason": "automatic checks: verifier flagged inconsistency", "reviewer": "claude"}
+{"id": "5a77c15f5542997042120b1c", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 member name changed, single mention", "reviewer": "claude"}
+{"id": "5a84f5865542991dd0999e30", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 Dundalk, County Louth -> Bray, County Wicklow clean", "reviewer": "claude"}
+{"id": "5a81c7d15542990a1d231ea9", "type": "bridge", "verdict": "reject", "reason": "automatic checks: verifier did not get the new answer", "reviewer": "claude"}
+{"id": "5ae6c2285542995703ce8b9a", "type": "bridge", "verdict": "reject", "reason": "ill-posed gold (\"the Queen's gaoler\"); the C3 substitute is historically also right", "reviewer": "claude"}
+{"id": "5a90b1635542990a984936a9", "type": "bridge", "verdict": "reject", "reason": "automatic checks: verifier flagged inconsistency", "reviewer": "claude"}
+{"id": "5a86481b5542996432c571b5", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 business years changed", "reviewer": "claude"}
+{"id": "5ae394e05542990afbd1e18d", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 rewrote one clause about the producer plus the studio name; consistent, slightly longer than minimal", "reviewer": "claude"}
+{"id": "5abcf9d155429959677d6b90", "type": "bridge", "verdict": "reject", "reason": "ill-posed: several Wong Fei-hung films/directors; \"also made what film\" has many right answers", "reviewer": "claude"}
+{"id": "5ab4304a55429942dd415ec5", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 South America -> the Middle East, single mention", "reviewer": "claude"}
+{"id": "5ae5fd395542996de7b71ab3", "type": "bridge", "verdict": "reject", "reason": "automatic checks: verifier did not get the new answer", "reviewer": "claude"}
+{"id": "5a83d42d5542992ef85e2375", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 Godalming, Surrey -> Canterbury, Kent (Charterhouse School is a world-knowledge cue only)", "reviewer": "claude"}
+{"id": "5abb76fa5542992ccd8e7f48", "type": "bridge", "verdict": "reject", "reason": "fails C1 filter (judge would not infer \"leading female star\")", "reviewer": "claude"}
+{"id": "5a8db788554299653c1aa145", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 duet partner and song both changed", "reviewer": "claude"}
+{"id": "5ae8164d5542994a481bbeb6", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 premiere date changed by one day", "reviewer": "claude"}
+{"id": "5a81e04455429903bc27b9f9", "type": "bridge", "verdict": "reject", "reason": "automatic checks: verifier did not get the new answer", "reviewer": "claude"}
+{"id": "5ab5c984554299488d4d9a21", "type": "bridge", "verdict": "reject", "reason": "automatic checks: editor error: Error code: 400 - litellm.BadRequestError: OpenAIException - litellm.BadRequestError: OpenAIExceptio; no usable edit", "reviewer": "claude"}
+{"id": "5a81f85d55429926c1cdadca", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 CBS News -> ABC News", "reviewer": "claude"}
+{"id": "5a7f35015542992e7d278c8a", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 1754 -> 1753", "reviewer": "claude"}
+{"id": "5a84b4005542991dd0999d99", "type": "bridge", "verdict": "reject", "reason": "automatic checks: verifier did not get the new answer", "reviewer": "claude"}
+{"id": "5ac312ee5542995ef918c0ec", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 Indian -> Bangladeshi and Calcutta -> Dhaka; article fixed to \"a Bangladeshi\"", "reviewer": "claude"}
+{"id": "5a81e89d5542995ce29dcc72", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 Real Madrid -> Sevilla", "reviewer": "claude"}
+{"id": "5a77cb5e55429967ab1052a7", "type": "bridge", "verdict": "reject", "reason": "automatic checks: verifier flagged inconsistency", "reviewer": "claude"}
+{"id": "5a8f05b1554299458435d517", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 courtesy title changed", "reviewer": "claude"}
+{"id": "5a86eee85542994775f60787", "type": "bridge", "verdict": "reject", "reason": "automatic checks: verifier did not get the new answer", "reviewer": "claude"}
+{"id": "5ab97cd0554299753720f81a", "type": "bridge", "verdict": "accept", "reason": "C2 ok; C3 founder renamed in all mentions, \"death\" -> \"departure\" to stay plausible", "reviewer": "claude"}
+{"id": "5ac4d314554299076e296e02", "type": "bridge", "verdict": "reject", "reason": "C3 rewrote most of the paragraph (not minimal); C2 still names Magic Johnson", "reviewer": "claude"}
+{"id": "5adfb4b8554299603e418381", "type": "comparison", "verdict": "reject", "reason": "automatic checks: shared-attribute comparison (excluded)", "reviewer": "claude"}
+{"id": "5ac560235542993e66e82396", "type": "comparison", "verdict": "reject", "reason": "automatic checks: shared-attribute comparison (excluded)", "reviewer": "claude"}
+{"id": "5a85fc995542996432c5715f", "type": "comparison", "verdict": "reject", "reason": "automatic checks: shared-attribute comparison (excluded)", "reviewer": "claude"}
+{"id": "5abff00c5542994516f45537", "type": "comparison", "verdict": "reject", "reason": "automatic checks: shared-attribute comparison (excluded)", "reviewer": "claude"}
+{"id": "5a72688c5542997f827839b2", "type": "comparison", "verdict": "reject", "reason": "automatic checks: shared-attribute comparison (excluded)", "reviewer": "claude"}
+{"id": "5ab3306a55429969a97a80fd", "type": "comparison", "verdict": "reject", "reason": "automatic checks: shared-attribute comparison (excluded)", "reviewer": "claude"}
+{"id": "5abe731255429965af743f0e", "type": "comparison", "verdict": "reject", "reason": "automatic checks: shared-attribute comparison (excluded)", "reviewer": "claude"}
+{"id": "5aba67c255429955dce3ee10", "type": "comparison", "verdict": "reject", "reason": "automatic checks: shared-attribute comparison (excluded)", "reviewer": "claude"}
+{"id": "5ac4f9db55429924173fb532", "type": "comparison", "verdict": "reject", "reason": "automatic checks: shared-attribute comparison (excluded)", "reviewer": "claude"}
+{"id": "5a7b215f55429931da12c9e3", "type": "comparison", "verdict": "reject", "reason": "automatic checks: shared-attribute comparison (excluded)", "reviewer": "claude"}
+{"id": "5a80b0565542996402f6a5f0", "type": "comparison", "verdict": "accept", "reason": "C2 ok (Lit formation year gone); C3 1995 -> 1989 flips the order", "reviewer": "claude"}
+{"id": "5ae0ac1c5542993d6555ec07", "type": "comparison", "verdict": "reject", "reason": "automatic checks: C1 judge failed", "reviewer": "claude"}
+{"id": "5a863ff0554299211dda2ac6", "type": "comparison", "verdict": "accept", "reason": "C2 ok; C3 heavy metal -> birding; other details (tag-line, editor) are only weak cues", "reviewer": "claude"}
+{"id": "5a7299e75542991f9a20c524", "type": "comparison", "verdict": "reject", "reason": "automatic checks: C1 judge failed", "reviewer": "claude"}
+{"id": "5a8ec7cc5542995a26add518", "type": "comparison", "verdict": "accept", "reason": "C2 ok; C3 bi-monthly -> weekly flips the comparison", "reviewer": "claude"}
+{"id": "5ae0536755429924de1b70a6", "type": "comparison", "verdict": "reject", "reason": "automatic checks: C1 judge failed", "reviewer": "claude"}
+{"id": "5abb14d85542996cc5e49f92", "type": "comparison", "verdict": "accept", "reason": "C2 ok; C3 American -> German flips the yes/no answer", "reviewer": "claude"}
+{"id": "5ab67d2055429954757d3304", "type": "comparison", "verdict": "reject", "reason": "automatic checks: verifier did not get the new answer", "reviewer": "claude"}
+{"id": "5a7c572655429935c91b5166", "type": "comparison", "verdict": "accept", "reason": "C2 ok; C3 death year 1981 -> 1970 flips the comparison", "reviewer": "claude"}
+{"id": "5abd0eae5542996e802b46d4", "type": "comparison", "verdict": "reject", "reason": "automatic checks: C1 judge failed", "reviewer": "claude"}
+{"id": "5a8e8f6f5542995085b37451", "type": "comparison", "verdict": "reject", "reason": "automatic checks: C1 judge failed", "reviewer": "claude"}
+{"id": "5a7f677455429969796c1a37", "type": "comparison", "verdict": "accept", "reason": "C2 ok; C3 Italian -> American flips the answer", "reviewer": "claude"}
+{"id": "5ab5b6c1554299637185c5e5", "type": "comparison", "verdict": "reject", "reason": "automatic checks: verifier did not get the new answer", "reviewer": "claude"}
+{"id": "5a8bd2965542997f31a41dd1", "type": "comparison", "verdict": "reject", "reason": "automatic checks: C1 judge failed", "reviewer": "claude"}
+{"id": "5ab392ec55429969a97a817d", "type": "comparison", "verdict": "accept", "reason": "C2 ok; C3 1944 -> 1995 flips the order (WWII film in 1995 is a world-knowledge cue only)", "reviewer": "claude"}
+{"id": "5a7bd25a554299294a54ab13", "type": "comparison", "verdict": "reject", "reason": "automatic checks: C1 judge failed", "reviewer": "claude"}
+{"id": "5ae33fa95542990afbd1e0f2", "type": "comparison", "verdict": "accept", "reason": "C2 ok; C3 1972 -> 1942 (and reporter volume) puts both in the 1940s", "reviewer": "claude"}
+{"id": "5ab8494d55429916710eb016", "type": "comparison", "verdict": "accept", "reason": "C2 ok; C3 1991 -> 1890 flips the order", "reviewer": "claude"}
+{"id": "5ab674b7554299110f219a0c", "type": "comparison", "verdict": "reject", "reason": "automatic checks: C2 judge flagged", "reviewer": "claude"}
+{"id": "5add2b865542992c1e3a2550", "type": "comparison", "verdict": "reject", "reason": "automatic checks: verifier did not get the new answer", "reviewer": "claude"}
+{"id": "5abe94fd55429965af743f37", "type": "comparison", "verdict": "reject", "reason": "automatic checks: verifier flagged inconsistency", "reviewer": "claude"}
+{"id": "5a7f275d55429934daa2fd01", "type": "comparison", "verdict": "reject", "reason": "automatic checks: verifier did not get the new answer", "reviewer": "claude"}
+{"id": "5add67555542992ae4cec54e", "type": "comparison", "verdict": "reject", "reason": "automatic checks: C2 judge flagged", "reviewer": "claude"}
+{"id": "5abb189e5542996cc5e49fa4", "type": "comparison", "verdict": "reject", "reason": "automatic checks: C1 judge failed", "reviewer": "claude"}
+{"id": "5ab4028555429976abd1bd2b", "type": "comparison", "verdict": "accept", "reason": "C2 ok; C3 population above 24 million flips the comparison", "reviewer": "claude"}
