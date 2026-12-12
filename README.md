@@ -270,7 +270,7 @@ python src/prep_musique.py && python src/run.py --set data/musique_set.jsonl --o
 
 ## Report
 
-`report/build.sh` builds `report/report.pdf` (uses TeX Live from `lab1/toolchain` if no `pdflatex` is on the path).
+`report/build.sh` builds `report/report.pdf` with pdflatex and bibtex. It needs the ACM `acmart` class (TeX Live package `acmart`).
 
 ## Poster
 
